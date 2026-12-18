@@ -500,7 +500,7 @@ local function setMessage(menu, id, color, reason, name)
   elseif name then
     msg = string.format(msg, name)
   end
-  sbo.message = { container = menu.container, text = msg, color = color }
+  sbo.message = { container = menu.container, id = id, text = msg, color = color }
 end
 
 -- canReorder: a module can move, so the mode can be entered; in the mode, the order rows of this display
@@ -508,6 +508,8 @@ end
 function sbo.PreparePass(pass)
   local menu = sbo.menu
   if sbo.mode and sbo.mode.container ~= menu.container then leaveMode() end
+  -- "press Confirm to keep it" is past once the changes are confirmed or cancelled
+  if sbo.message and sbo.message.id == 1001 and not menu.haschanges then sbo.message = nil end
   local rows = orderRows(menu)
   for _, r in ipairs(rows) do
     if r.movable then
@@ -590,7 +592,8 @@ function sbo.AddButtonRows(stable, pass)
     row[col].handlers.onClick = function() return sbo.Start(how) end
   end
   row = stable:addRow(true, {})
-  row[1]:setColSpan(6):createButton({ active = function() return sbo.run == nil end }):setText(pageText(103), { halign = "center" })
+  -- unconfirmed changes (vanilla's Cancel active) are confirmed or cancelled first, still paused
+  row[1]:setColSpan(6):createButton({ active = function() return sbo.run == nil and not menu.haschanges end, mouseOverText = pageText(114) }):setText(pageText(103), { halign = "center" })
   row[1].handlers.onClick = function() return sbo.LeaveMode() end
 
   local run = sbo.run
@@ -726,7 +729,21 @@ local function finish(run)
   redisplay(false)
 end
 
--- One half of a move per menu update: the copy floats in one frame, the editor drops it only in a later one.
+-- Floats a copy of the next module to move; the editor drops it only in a later frame.
+local function copyNext(run, menu)
+  local rec = run.moves[run.next]
+  local pos = indexOf(run.cur, rec)
+  if planCount(run.holomap) ~= run.count then return fail(run, "changed") end
+  local e = readPlan(menu)[pos]
+  if not e or e.macro ~= rec.macro then return fail(run, "changed") end
+  if e.component ~= rec.component then return fail(run, "building") end
+  C.AddCopyToConstructionMap(run.holomap, pos - 1, false)
+  -- a click in the meantime would drop the copy at the cursor: the count tells
+  run.floatCount = planCount(run.holomap)
+  run.phase = "drop"
+end
+
+-- One move per menu update: the drop of the copy floated in the frame before, then the copy of the next module.
 function sbo.Tick()
   local run = sbo.run
   local menu = sbo.menu
@@ -736,20 +753,10 @@ function sbo.Tick()
     return
   end
   if not editor(menu) then return fail(run, "editor") end
+  if run.phase == "copy" then return copyNext(run, menu) end
+
   local rec = run.moves[run.next]
   local pos = indexOf(run.cur, rec)
-  if run.phase == "copy" then
-    if planCount(run.holomap) ~= run.count then return fail(run, "changed") end
-    local e = readPlan(menu)[pos]
-    if not e or e.macro ~= rec.macro then return fail(run, "changed") end
-    if e.component ~= rec.component then return fail(run, "building") end
-    C.AddCopyToConstructionMap(run.holomap, pos - 1, false)
-    -- a click in the meantime would drop the copy at the cursor: the count tells
-    run.floatCount = planCount(run.holomap)
-    run.phase = "drop"
-    return
-  end
-
   if planCount(run.holomap) ~= run.floatCount or not ExtraUI.GetConstructionMapFloatingPose(run.holomap) then return fail(run, "changed") end
   local pose = ExtraUI.GetConstructionMapEntryPose(run.holomap, pos - 1)
   if not samePose(pose, rec.pose) then return fail(run, "changed") end
@@ -776,7 +783,8 @@ function sbo.Tick()
     placed.valid and "" or ", the editor's own test refused it")
   run.next = run.next + 1
   run.phase = "copy"
-  if run.next > #run.moves then finish(run) end
+  if run.next > #run.moves then return finish(run) end
+  copyNext(run, menu)
 end
 
 -- *** build menu hooks ***

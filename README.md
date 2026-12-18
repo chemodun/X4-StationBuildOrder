@@ -4,7 +4,8 @@ Change the order in which a station builds its planned modules, right in the bui
 
 ## Features
 
-- **Build order in the vanilla list**: the modules the station has yet to build are numbered in the order the builder takes them, right in the build menu's own **Planned and Changed Modules** list, and are reordered there.
+- **Build order in the vanilla list**: **Change build order** numbers the modules the station has yet to build in the order the builder takes them, right in the build menu's own **Planned and Changed Modules** list, and they are reordered there.
+- **Game paused while reordering**: the game stays paused until **Done**, so no module starts building in the middle of a new order.
 - **Move up, Move down, Move to first, Move to last**: select one module, or several with **Ctrl** or **Shift**, and move them together; selected modules keep their order among themselves and stay selected after the move.
 - **The plan stays the same**: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 - **Checked after every reorder**: when anything but the order came out different, the moves are undone and a line under the buttons says why.
@@ -15,7 +16,7 @@ Change the order in which a station builds its planned modules, right in the bui
 
 ## Limitations
 
-- Only modules that are not built yet can be moved. A module under construction is shown, but it is built first whatever the list says.
+- Only modules that are not built yet can be moved. A module under construction has no number: it is finished first, whatever the order.
 - A reorder takes about two frames per module that has to change place, so moving one module to the first place of a long list takes a moment; the progress shows under the buttons.
 - Fixed parts of a plan show greyed and keep their place in the build order: no module can move in front of them, and the modules before them can only move to the last places. A reorder that would need one says so by name and changes nothing.
 - A module that comes to be built before the module it was attached to stays at its place, but unattached in the plan; the module it was attached to attaches to another neighbour where it can.
@@ -50,13 +51,15 @@ Or you can do it via the Nexus Mods - [Station Build Order](https://www.nexusmod
 
 ## Usage
 
-Open the build menu of a station (**Station Configuration**). In the plan panel on the right, the **Planned and Changed Modules** list numbers the modules the station has yet to build, and the move buttons sit under the list. Collapsing the list hides the buttons.
+Open the build menu of a station (**Station Configuration**). When the station has modules yet to build, the **Change build order** button sits under the module list in the plan panel on the right.
 
-1. Select the modules to move: a click selects one, **Ctrl**+click adds or removes one, **Shift**+click selects a range.
-2. Press **Move up** or **Move down** to move each of them one place, or **Move to first** or **Move to last** to move them all to the top or to the bottom of the order.
-3. Press **Confirm module changes** to keep the new order.
+1. Press **Change build order**: the game pauses, and the **Planned and Changed Modules** list numbers the modules the station has yet to build, in the order it builds them. The move buttons and **Done** take the button's place.
+2. Select the modules to move: a click selects one, **Ctrl**+click adds or removes one, **Shift**+click selects a range.
+3. Press **Move up** or **Move down** to move each of them one place, or **Move to first** or **Move to last** to move them all to the top or to the bottom of the order.
+4. Press **Done**: the numbers go and the game runs again. A game that was paused before stays paused.
+5. Press **Confirm module changes** to keep the new order.
 
-The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view. After a move the selection follows the moved modules.
+The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view. After a move the selection follows the moved modules. Closing the build menu also ends the reordering and lets the game run again.
 
 ## Options
 

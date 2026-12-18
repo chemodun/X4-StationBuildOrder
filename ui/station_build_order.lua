@@ -12,6 +12,7 @@ ffi.cdef [[
   bool CanRedoConstructionMapChange(UniverseID holomapid);
   bool CanUndoConstructionMapChange(UniverseID holomapid);
   void ClearBuildMapSelection(UniverseID holomapid);
+  bool IsGamePaused(void);
   size_t GetBuildMapConstructionPlan(UniverseID holomapid, UniverseID defensibleid, bool usestoredplan, UIConstructionPlanEntry* result, uint32_t resultlen);
   size_t GetNumBuildMapConstructionPlan(UniverseID holomapid, bool usestoredplan);
   UniverseID GetPlayerID(void);
@@ -40,13 +41,16 @@ local ROT_TOLERANCE = 0.001
 ---@field shown table|nil
 ---@field focus integer|nil
 ---@field pass table|nil
+---@field mode table|nil
 local sbo = {
   configBlackboard = "$StationBuildOrderConfig",
   debugLevel = "none",
   menu = nil,
+  -- the build order mode: { container, paused = the mode paused the game }; nil outside it
+  mode = nil,
   -- the active run; nil between runs
   run = nil,
-  -- the display of the plan under way: { count, byPos, plan, shown, movable, focusRow, topRow, status }
+  -- the display of the plan under way: { count, canReorder, byPos, plan, shown, focusRow, topRow, status }
   pass = nil,
   -- the plan table holds order rows: { container, count } of the plan they show
   shown = nil,
@@ -313,26 +317,21 @@ function sbo.UndoRedo(undo)
   to[#to + 1] = group
   sbo.message = nil
   sbo.Debug("%s of a reorder: %d steps", undo and "undo" or "redo", group.steps)
-  selectPicked(menu, undo and group.pickedBefore or group.pickedAfter)
+  if sbo.mode then selectPicked(menu, undo and group.pickedBefore or group.pickedAfter) end
   redisplay(true)
   return true
 end
 
 -- *** order ***
 
--- The build order list: entries under construction or not built yet, in plan order. Pinned: unbuilt, but a fixed
--- part of the plan, so it cannot go to the end.
+-- The build order list: entries not built yet, in plan order; one under construction is built first anyway. Pinned:
+-- a fixed part of the plan, so it cannot go to the end.
 local function orderRows(menu)
   local rows = {}
   for i, e in ipairs(menu.constructionplan) do
-    local building = e.component ~= 0 and IsComponentConstruction(ConvertStringTo64Bit(tostring(e.component)))
-    if e.component == 0 or building then
-      local r = { pos = i, entry = e, building = building, unbuilt = e.component == 0 }
-      if r.unbuilt then
-        r.pinned = e.isfixed == true
-        r.movable = not r.pinned
-      end
-      rows[#rows + 1] = r
+    if e.component == 0 then
+      local pinned = e.isfixed == true
+      rows[#rows + 1] = { pos = i, entry = e, pinned = pinned, movable = not pinned }
     end
   end
   return rows
@@ -381,9 +380,7 @@ end
 -- The unbuilt positions now and in the wanted order; nil when the order stays. picks: plan position -> true.
 local function wantedOrder(rows, picks, how)
   local now, wanted = {}, {}
-  for _, r in ipairs(rows) do
-    if r.unbuilt then now[#now + 1] = r.pos end
-  end
+  for _, r in ipairs(rows) do now[#now + 1] = r.pos end
   if how == "first" or how == "last" then
     local picked, rest = {}, {}
     for _, p in ipairs(now) do
@@ -441,7 +438,38 @@ end
 
 local function canStart()
   local menu = sbo.menu
-  return sbo.run == nil and sbo.selection.movable > 0 and not menu.loadoutMode and not floating(menu)
+  return sbo.mode ~= nil and sbo.shown ~= nil and sbo.run == nil and sbo.selection.movable > 0 and not menu.loadoutMode and not floating(menu)
+end
+
+-- The game stays paused in the mode, so no module starts building while the order changes.
+function sbo.EnterMode()
+  local menu = sbo.menu
+  if sbo.mode or menu.loadoutMode or not editor(menu) then return end
+  sbo.mode = { container = menu.container }
+  if not C.IsGamePaused() then
+    Pause()
+    sbo.mode.paused = true
+  end
+  sbo.selection, sbo.message = noSelection(), nil
+  menu.extendEntry(menu.container, "planned", true)
+  sbo.Debug("build order mode on at %s, game %s", tostring(GetComponentData(menu.container, "idcode")), sbo.mode.paused and "paused" or "was paused already")
+  redisplay(false)
+end
+
+-- No redisplay: also called from the menu's cleanup.
+local function leaveMode()
+  local mode = sbo.mode
+  if not mode then return end
+  sbo.mode, sbo.shown = nil, nil
+  sbo.selection, sbo.message = noSelection(), nil
+  if mode.paused then Unpause() end
+  sbo.Debug("build order mode off")
+end
+
+function sbo.LeaveMode()
+  if sbo.run then return end
+  leaveMode()
+  redisplay(false)
 end
 
 -- "Name, Other Name (3)": the modules' names, each once with its count.
@@ -475,11 +503,19 @@ local function setMessage(menu, id, color, reason, name)
   sbo.message = { container = menu.container, text = msg, color = color }
 end
 
--- The order rows of this display: plan position -> row record, the selection checked against them.
+-- canReorder: a module can move, so the mode can be entered; in the mode, the order rows of this display
+-- (plan position -> row record) with the selection checked against them.
 function sbo.PreparePass(pass)
   local menu = sbo.menu
+  if sbo.mode and sbo.mode.container ~= menu.container then leaveMode() end
   local rows = orderRows(menu)
-  if #rows == 0 then return end
+  for _, r in ipairs(rows) do
+    if r.movable then
+      pass.canReorder = true
+      break
+    end
+  end
+  if not sbo.mode or #rows == 0 then return end
   syncSelection(menu, rows)
   pass.byPos = {}
   for _, r in ipairs(rows) do pass.byPos[r.pos] = r end
@@ -490,7 +526,6 @@ function sbo.MarkOrderRow(row, r, pass)
   local menu = sbo.menu
   pass.count = pass.count + 1
   pass.shown = pass.shown or { container = menu.container, count = #menu.constructionplan }
-  if r.movable then pass.movable = true end
   -- vanilla's own rowdata: a click still selects the module in the build view, right click opens its context menu
   row.rowdata.order = r
   row.properties.multiSelected = sbo.selection.picked[r.pos] ~= nil
@@ -528,8 +563,19 @@ end
 -- Added on top of vanilla's status table, under the module table: the buttons stay in view while the list scrolls.
 function sbo.AddButtonRows(stable, pass)
   local menu = sbo.menu
-  if not pass.movable then return end
   local reachable = editor(menu) ~= nil
+  local row
+  if not sbo.mode then
+    if not pass.canReorder then return end
+    row = stable:addRow(true, {})
+    row[1]:setColSpan(6):createButton({ active = function() return reachable and not menu.loadoutMode and not floating(menu) end, mouseOverText = pageText(112) }):setText(pageText(102), { halign = "center" })
+    row[1].handlers.onClick = function() return sbo.EnterMode() end
+    if not reachable then
+      row = stable:addRow(false, {})
+      row[1]:setColSpan(6):createText(pageText(1004), { wordwrap = true, color = Color["text_error"] })
+    end
+    return
+  end
 
   local buttons = {
     { 1, ReadText(1026, 3264), "up" },
@@ -537,13 +583,15 @@ function sbo.AddButtonRows(stable, pass)
     { 1, pageText(100), "first" },
     { 4, pageText(101), "last" },
   }
-  local row
   for i, b in ipairs(buttons) do
     if i % 2 == 1 then row = stable:addRow(true, {}) end
     local col, how = b[1], b[3]
     row[col]:setColSpan(3):createButton({ active = function() return reachable and canStart() end, mouseOverText = pageText(111) }):setText(b[2], { halign = "center" })
     row[col].handlers.onClick = function() return sbo.Start(how) end
   end
+  row = stable:addRow(true, {})
+  row[1]:setColSpan(6):createButton({ active = function() return sbo.run == nil end }):setText(pageText(103), { halign = "center" })
+  row[1].handlers.onClick = function() return sbo.LeaveMode() end
 
   local run = sbo.run
   if run then
@@ -767,7 +815,7 @@ local function hookMenu()
           if not ok then sbo.Error("build order rows failed: %s", tostring(err)) end
           return ftable:setTopRow(pass.topRow or toprow)
         end
-      elseif order == 4 and pass.shown and not pass.status then
+      elseif order == 4 and (pass.canReorder or sbo.mode) and not pass.status then
         -- a row fixes the column widths: ours go in with vanilla's first one, after its setColWidth calls
         pass.status = t
         t.addRow = function(stable, ...)
@@ -851,7 +899,9 @@ local function hookMenu()
   -- unconfirmed changes go with the menu, a run's half-done move with them
   local cleanup = menu.cleanup
   menu.cleanup = function(...)
-    sbo.run, sbo.message, sbo.history, sbo.shown, sbo.focus = nil, nil, nil, nil, nil
+    local ok, err = pcall(leaveMode)
+    if not ok then sbo.Error("leaving the build order mode failed: %s", tostring(err)) end
+    sbo.mode, sbo.run, sbo.message, sbo.history, sbo.shown, sbo.focus = nil, nil, nil, nil, nil, nil
     sbo.selection = noSelection()
     return cleanup(...)
   end

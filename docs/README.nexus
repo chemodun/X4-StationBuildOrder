@@ -1,0 +1,96 @@
+[size=4][u]Station Build Order[/u][/size]
+
+Change the order in which a station builds its planned modules, right in the build menu. Only the order changes: every module keeps its place, connections, loadout and resources.
+
+[size=3][u][b]Features[/b][/u][/size]
+[list]
+[*] [b]Build order in the vanilla list[/b]: [b]Change build order[/b] numbers the modules the station has yet to build in the order the builder takes them, right in the build menu's own [b]Planned and Changed Modules[/b] list, and they are reordered there.
+[*] [b]Game paused while reordering[/b]: the game stays paused until the changes are confirmed or cancelled and [b]Done[/b] is pressed, so no module starts building in the middle of a new order.
+[*] [b]Move up, Move down, Move to first, Move to last[/b]: select one module, or several with [b]Ctrl[/b] or [b]Shift[/b], and move them together; selected modules keep their order among themselves and stay selected after the move.
+[*] [b]The plan stays the same[/b]: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
+[*] [b]Checked after every reorder[/b]: when anything but the order came out different, the moves are undone and a line under the buttons says why.
+[*] [b]Any plan[/b]: modules of a plan loaded from a file or made by a script move as well, also where the build editor would not let you place them by hand today.
+[*] [b]Undo and Redo[/b]: the build menu's [b]Undo[/b] takes a whole reorder back in one press, [b]Redo[/b] brings it again.
+[*] [b]Vanilla confirm[/b]: nothing reaches the station until [b]Confirm module changes[/b] is pressed; [b]Cancel module changes[/b] and closing the menu discard the new order as they discard any other change.
+[*] Works for a station under construction, a station being extended and a plan that is not confirmed yet.
+[/list]
+[size=3][u][b]Limitations[/b][/u][/size]
+[list]
+[*] Only modules that are not built yet can be moved. A module under construction has no number: it is finished first, whatever the order.
+[*] A reorder takes about one frame per module that has to change place, so moving one module to the first place of a long list takes a moment; the progress shows under the buttons.
+[*] Fixed parts of a plan show greyed and keep their place in the build order: no module can move in front of them, and the modules before them can only move to the last places. A reorder that would need one says so by name and changes nothing.
+[*] A module that comes to be built before the module it was attached to stays at its place, but unattached in the plan; the module it was attached to attaches to another neighbour where it can.
+[/list]
+[size=3][u][b]Requirements[/b][/u][/size]
+[list]
+[*] [b]X4: Foundations[/b]: Version [b]8.00[/b] or higher.
+[*] [b]Mod Support APIs[/b]: Version [b]1.95[/b] or higher by [url=https://next.nexusmods.com/profile/sirnukes?gameId=2659]SirNukes[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2042901274]SirNukes Mod Support APIs[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/503]Mod Support APIs[/url]
+[/list]
+[*] [b]Options Helper[/b]: Version [b]1.10[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3715253556]Options Helper[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2089]Options Helper[/url]
+[/list]
+[*] [b]Print Extension List[/b]: Version [b]1.00[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339]Print Extension List[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2191]Print Extension List[/url]
+[/list]
+[*] [b]Lua Log API[/b]: Version [b]1.00[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3823580916]Lua Log API[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2473]Lua Log API[/url]
+[/list]
+[*] [b]Extra UI API[/b]: Version [b]1.07[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3839783822]Extra UI API[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2602]Extra UI API[/url]
+[/list]
+[/list]
+[size=3][u][b]Installation[/b][/u][/size]
+
+You can download the latest version via Steam client - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=]Station Build Order[/url]
+Or you can do it via the Nexus Mods - [url=https://www.nexusmods.com/x4foundations/mods/]Station Build Order[/url]
+
+[size=3][u][b]Save state[/b][/u][/size]
+
+[b]No[/b] (removing the extension does not break saves).
+
+[size=3][u][b]Usage[/b][/u][/size]
+
+Open the build menu of a station ([b]Station Configuration[/b]). When the station has modules yet to build, the [b]Change build order[/b] button sits under the module list in the plan panel on the right.
+[list=1]
+[*] Press [b]Change build order[/b]: the game pauses, and the [b]Planned and Changed Modules[/b] list numbers the modules the station has yet to build, in the order it builds them. The move buttons and [b]Done[/b] take the button's place.
+[*] Select the modules to move: a click selects one, [b]Ctrl[/b]+click adds or removes one, [b]Shift[/b]+click selects a range.
+[*] Press [b]Move up[/b] or [b]Move down[/b] to move each of them one place, or [b]Move to first[/b] or [b]Move to last[/b] to move them all to the top or to the bottom of the order.
+[*] Press [b]Confirm module changes[/b] to keep the new order, or [b]Cancel module changes[/b] to drop it.
+[*] Press [b]Done[/b]: the numbers go and the game runs again. A game that was paused before stays paused. [b]Done[/b] stays inactive while the plan has changes to confirm or cancel.
+[/list]
+The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view. After a move the selection follows the moved modules. Closing the build menu also ends the reordering and lets the game run again.
+
+[size=3][u][b]Options[/b][/u][/size]
+
+The [b]Station Build Order[/b] page in [b]Extension Options[/b] holds the debug level for the game log: [b]None[/b], [b]Debug[/b] (one line per reorder) or [b]Trace[/b] (one line per module moved).
+
+[size=3][u][b]Credits[/b][/u][/size]
+[list]
+[*] Author: Chem O`Dun, on [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Nexus Mods[/url] and [url=https://steamcommunity.com/id/chemodun/myworkshopfiles/?appid=392160]Steam Workshop[/url]
+[*] [i]"X4: Foundations"[/i] is a trademark of [url=https://www.egosoft.com]Egosoft[/url].
+[/list]
+[size=3][u][b]Acknowledgements[/b][/u][/size]
+[list]
+[*] [url=https://www.egosoft.com]EGOSOFT[/url] - for the X series.
+[*] [url=https://next.nexusmods.com/profile/sirnukes?gameId=2659]SirNukes[/url] - for the Mod Support APIs that power the UI hooks.
+[/list]
+[size=3][u][b]Changelog[/b][/u][/size]
+
+[size=3][u][i][1.00] - 2026-12-??[/i][/u][/size]
+[list]
+[*] [b]Added[/b]
+[list]
+[*] Initial public version
+[/list]
+[/list]

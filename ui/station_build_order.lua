@@ -39,14 +39,16 @@ local ROT_TOLERANCE = 0.001
 ---@field selection table selected order rows { container, count, picked = { plan position = macro }, movable = count }, valid for that station and plan size
 ---@field shown table|nil
 ---@field focus integer|nil
+---@field pass table|nil
 local sbo = {
   configBlackboard = "$StationBuildOrderConfig",
   debugLevel = "none",
   menu = nil,
   -- the active run; nil between runs
   run = nil,
-  extended = true,
-  -- the plan table holds the order rows: { container, count } of the plan they show
+  -- the display of the plan under way: { count, byPos, plan, shown, movable, focusRow, topRow, status }
+  pass = nil,
+  -- the plan table holds order rows: { container, count } of the plan they show
   shown = nil,
   -- plan position the cursor goes to at the next display
   focus = nil,
@@ -225,14 +227,12 @@ local function planPrint(menu)
   return table.concat(prints, "\n")
 end
 
--- planRow: the module table row to select, else the selection stays
-local function redisplay(refresh, planRow)
+local function redisplay(refresh)
   local menu = sbo.menu
   menu.topRows.modules = GetTopRow(menu.moduletable)
   menu.selectedRows.modules = Helper.currentTableRow[menu.moduletable]
   menu.selectedCols.modules = Helper.currentTableCol[menu.moduletable]
   menu.storePlanTableState()
-  if planRow then menu.selectedRows.plan = planRow end
   if refresh then menu.refreshPlan() end
   menu.displayMenu()
 end
@@ -475,54 +475,44 @@ local function setMessage(menu, id, color, reason, name)
   sbo.message = { container = menu.container, text = msg, color = color }
 end
 
-function sbo.ToggleSection(rowIndex)
-  sbo.extended = not sbo.extended
-  redisplay(false, rowIndex)
-end
-
--- Added to vanilla's module table before it is measured, so the tables under it move down. toprow: vanilla's;
--- pass.topRow replaces it when the cursor goes to sbo.focus.
-function sbo.AddOrderRows(ftable, pass, toprow)
+-- The order rows of this display: plan position -> row record, the selection checked against them.
+function sbo.PreparePass(pass)
   local menu = sbo.menu
-  if menu.loadoutMode or menu.planMode ~= "construction" then return end
   local rows = orderRows(menu)
   if #rows == 0 then return end
-  pass.rows = rows
   syncSelection(menu, rows)
+  pass.byPos = {}
+  for _, r in ipairs(rows) do pass.byPos[r.pos] = r end
+end
 
-  local row = ftable:addRow(true, { bgColor = Color["row_title_background"] })
-  row[1]:createButton({}):setText(sbo.extended and "-" or "+", { halign = "center" })
-  row[1].handlers.onClick = function() return sbo.ToggleSection(row.index) end
-  row[2]:setColSpan(2):setBackgroundColSpan(4):createText(pageText(110), Helper.subHeaderTextProperties)
-  row[2].properties.mouseOverText = pageText(111)
-  row[4]:setColSpan(2):createText(#rows, Helper.subHeaderTextProperties)
-  row[4].properties.halign = "right"
-  if not sbo.extended then return end
-
-  -- click picks one row, Ctrl and Shift several, as in the map's Property Owned list; vanilla's rows too, unread
-  ftable.properties.multiSelect = true
-  pass.shown = { container = menu.container, count = #menu.constructionplan }
-  local focusRow
-  for n, r in ipairs(rows) do
-    local e = r.entry
-    -- vanilla's rowdata: a click selects the module in the build view, right click opens its context menu
-    local orow = ftable:addRow({ ismodule = true, idx = e.idx, module = e, order = r }, { multiSelected = sbo.selection.picked[r.pos] ~= nil })
-    if r.pos == sbo.focus then focusRow = orow.index end
-    local name = r.building and GetComponentData(ConvertStringTo64Bit(tostring(e.component)), "name") or GetMacroData(e.macro, "name")
-    local color = Color["text_normal"]
-    local mouseOver = menu.getLoadoutSummary(e.upgradeplan)
-    if r.pinned then
-      color = Color["text_inactive"]
-      mouseOver = pageText(113)
-    elseif menu.changedModulesIndices[r.pos] then
-      color = Color["text_positive"]
-    end
-    orow[2]:setColSpan(2):createText(string.format("%d. %s", n, name), { color = color, mouseOverText = mouseOver })
-    if r.building then
-      orow[4]:setColSpan(2):createText(function() return menu.getBuildProgress(e.component, false, false) end, { halign = "right" })
-    end
+-- A row of vanilla's "Planned and Changed Modules" group that is an order row: numbered in build order, selectable.
+function sbo.MarkOrderRow(row, r, pass)
+  local menu = sbo.menu
+  pass.count = pass.count + 1
+  pass.shown = pass.shown or { container = menu.container, count = #menu.constructionplan }
+  if r.movable then pass.movable = true end
+  -- vanilla's own rowdata: a click still selects the module in the build view, right click opens its context menu
+  row.rowdata.order = r
+  row.properties.multiSelected = sbo.selection.picked[r.pos] ~= nil
+  if r.pos == sbo.focus then pass.focusRow = row.index end
+  local text = row[2].properties
+  if type(text.text) == "string" then
+    text.text = string.gsub(text.text, "^(%s*)", "%1" .. pass.count .. ". ", 1)
   end
+  if r.pinned then
+    text.color = Color["text_inactive"]
+    text.mouseOverText = pageText(113)
+  end
+end
 
+-- Right before vanilla's setTopRow and setSelectedRow on the plan table. toprow: vanilla's; pass.topRow replaces it
+-- when the cursor goes to sbo.focus.
+function sbo.FinishPlanTable(ftable, pass, toprow)
+  if not pass.shown then return end
+  local menu = sbo.menu
+  -- click picks one row, Ctrl and Shift several, as in the map's Property Owned list; vanilla's other rows too, unread
+  ftable.properties.multiSelect = true
+  local focusRow = pass.focusRow
   if focusRow then
     -- vanilla's scroll rule for its selected plan row
     local lines = math.floor((ftable:getVisibleHeight() - menu.titleData.height) / (Helper.scaleY(Helper.standardTextHeight) + Helper.borderSize))
@@ -538,11 +528,7 @@ end
 -- Added on top of vanilla's status table, under the module table: the buttons stay in view while the list scrolls.
 function sbo.AddButtonRows(stable, pass)
   local menu = sbo.menu
-  local movable = false
-  for _, r in ipairs(pass.rows) do
-    if r.movable then movable = true break end
-  end
-  if not (sbo.extended and movable) then return end
+  if not pass.movable then return end
   local reachable = editor(menu) ~= nil
 
   local buttons = {
@@ -555,7 +541,7 @@ function sbo.AddButtonRows(stable, pass)
   for i, b in ipairs(buttons) do
     if i % 2 == 1 then row = stable:addRow(true, {}) end
     local col, how = b[1], b[3]
-    row[col]:setColSpan(3):createButton({ active = function() return reachable and canStart() end }):setText(b[2], { halign = "center" })
+    row[col]:setColSpan(3):createButton({ active = function() return reachable and canStart() end, mouseOverText = pageText(111) }):setText(b[2], { halign = "center" })
     row[col].handlers.onClick = function() return sbo.Start(how) end
   end
 
@@ -760,12 +746,16 @@ local function hookMenu()
   end
   local menu = sbo.menu
 
-  -- vanilla measures the module table (tab order 3) right after its setTopRow, then builds the status table (4) under it
+  -- vanilla's plan table has tab order 3; it ends with setTopRow, then the status table (4) goes under it
   local displayPlan = menu.displayPlan
   menu.displayPlan = function(frame, ...)
     local own = rawget(frame, "addTable")
     local addTable = frame.addTable
-    local pass = {}
+    local pass = { count = 0 }
+    if not menu.loadoutMode and menu.planMode == "construction" then
+      local ok, err = pcall(sbo.PreparePass, pass)
+      if not ok then sbo.Error("build order rows failed: %s", tostring(err)) end
+    end
     frame.addTable = function(self, numcolumns, properties, ...)
       local t = addTable(self, numcolumns, properties, ...)
       local order = type(properties) == "table" and properties.tabOrder or nil
@@ -773,11 +763,11 @@ local function hookMenu()
         pass.plan = t
         t.setTopRow = function(ftable, toprow)
           ftable.setTopRow = nil
-          local ok, err = pcall(sbo.AddOrderRows, ftable, pass, toprow)
+          local ok, err = pcall(sbo.FinishPlanTable, ftable, pass, toprow)
           if not ok then sbo.Error("build order rows failed: %s", tostring(err)) end
           return ftable:setTopRow(pass.topRow or toprow)
         end
-      elseif order == 4 and pass.rows and not pass.status then
+      elseif order == 4 and pass.shown and not pass.status then
         -- a row fixes the column widths: ours go in with vanilla's first one, after its setColWidth calls
         pass.status = t
         t.addRow = function(stable, ...)
@@ -789,12 +779,27 @@ local function hookMenu()
       end
       return t
     end
+    sbo.pass = pass
     local ok, err = pcall(displayPlan, frame, ...)
+    sbo.pass = nil
     frame.addTable = own
     if pass.plan then pass.plan.setTopRow = nil end
     if pass.status then pass.status.addRow = nil end
     sbo.shown, sbo.focus = pass.shown, nil
     if not ok then error(err, 0) end
+  end
+
+  -- the rows of vanilla's "Planned and Changed Modules" group: added, not removed, the plan position as index
+  local displayModuleRow = menu.displayModuleRow
+  menu.displayModuleRow = function(ftable, index, entry, added, removed, ...)
+    local row = displayModuleRow(ftable, index, entry, added, removed, ...)
+    local pass = sbo.pass
+    local r = pass and pass.byPos and added and not removed and ftable == pass.plan and pass.byPos[index]
+    if r and r.entry == entry and type(row) == "table" then
+      local ok, err = pcall(sbo.MarkOrderRow, row, r, pass)
+      if not ok then sbo.Error("build order row failed: %s", tostring(err)) end
+    end
+    return row
   end
 
   -- the selection of the order rows is the plan table's own

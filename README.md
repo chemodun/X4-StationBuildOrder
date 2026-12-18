@@ -4,7 +4,7 @@ Change the order in which a station builds its planned modules, right in the bui
 
 ## Features
 
-- **Build order list**: a new **Build order** section in the plan panel of the build menu lists the modules the station has yet to build, numbered in the order the builder takes them, the module under construction first.
+- **Build order in the vanilla list**: the modules the station has yet to build are numbered in the order the builder takes them, right in the build menu's own **Planned and Changed Modules** list, and are reordered there.
 - **Move up, Move down, Move to first, Move to last**: select one module, or several with **Ctrl** or **Shift**, and move them together; selected modules keep their order among themselves and stay selected after the move.
 - **The plan stays the same**: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 - **Checked after every reorder**: when anything but the order came out different, the moves are undone and a line under the buttons says why.
@@ -50,13 +50,13 @@ Or you can do it via the Nexus Mods - [Station Build Order](https://www.nexusmod
 
 ## Usage
 
-Open the build menu of a station (**Station Configuration**). The plan panel on the right gets a **Build order** section under the module groups, with the number of modules the station has yet to build. Its **+** / **-** button expands and collapses it.
+Open the build menu of a station (**Station Configuration**). In the plan panel on the right, the **Planned and Changed Modules** list numbers the modules the station has yet to build, and the move buttons sit under the list. Collapsing the list hides the buttons.
 
 1. Select the modules to move: a click selects one, **Ctrl**+click adds or removes one, **Shift**+click selects a range.
-2. Press **Move up** or **Move down** to move each of them one place, or **Move to first** or **Move to last** to move them all to the top or to the bottom of the list.
+2. Press **Move up** or **Move down** to move each of them one place, or **Move to first** or **Move to last** to move them all to the top or to the bottom of the order.
 3. Press **Confirm module changes** to keep the new order.
 
-The station builds the list from the top down. Selecting a row selects its module in the build view, as the other rows of the plan panel do. After a move the selection follows the moved modules.
+The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view. After a move the selection follows the moved modules.
 
 ## Options
 

@@ -11,9 +11,8 @@
       <t id="100">Move to first</t>
       <t id="101">Move to last</t>
 
-      <!-- Section header (110-119) -->
-      <t id="110">Build order</t>
-      <t id="111">The station builds its planned modules from the top of this list down. Select modules and move them, several with Ctrl or Shift: only the order changes, every module keeps its place, loadout and resources. Press "{1001,7919}" to keep the new order.</t>
+      <!-- Build order (110-119) -->
+      <t id="111">The station builds its planned modules in the order of their numbers under "{1001,7963}". Select modules there and move them, several with Ctrl or Shift: only the order changes, every module keeps its place, loadout and resources. Press "{1001,7919}" to keep the new order.</t>
       <t id="113">A fixed part of the plan: it keeps its place in the build order. No module can be moved in front of it; the modules before it can only be moved to the last places.</t>
 
       <!-- Messages (1000+) -->

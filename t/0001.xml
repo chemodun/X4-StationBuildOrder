@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Station Build Order - English text, page 1972092455 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092455" title="Station Build Order" descr="" voice="no">
+      <!-- mod identity -->
+      <t id="1">Station Build Order</t>
+      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Move to first</t>
+      <t id="101">Move to last</t>
+
+      <!-- Section header (110-119) -->
+      <t id="110">Build order</t>
+      <t id="111">The station builds its planned modules from the top of this list down. Select modules and move them, several with Ctrl or Shift: only the order changes, every module keeps its place, loadout and resources. Press "{1001,7919}" to keep the new order.</t>
+      <t id="113">A fixed part of the plan: it keeps its place in the build order. No module can be moved in front of it; the modules before it can only be moved to the last places.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Moving modules: %s of %s</t>
+      <t id="1001">The build order is changed. Press "{1001,7919}" to keep it.</t>
+      <t id="1002">The build order was not changed: %s. The plan is as it was.</t>
+      <t id="1003">The build order was not changed: %s. The plan could not be put back as it was: check it, or press "{1001,7918}".</t>
+      <t id="1004">The build order cannot be changed here: it needs Extra UI API 1.07 or newer, reaching the build editor in this game version.</t>
+      <t id="1005">The build order was not changed, as fixed parts of the plan would have to move: %s.</t>
+      <t id="1010">the build editor refused to place %s again where it stands</t>
+      <t id="1011">the plan changed while the modules were moving</t>
+      <t id="1012">the station started building one of the modules</t>
+      <t id="1013">the plan after the move differs from the plan before</t>
+      <t id="1014">the build editor could not be reached</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Debug</t>
+      <t id="90910">Debug Level</t>
+      <t id="90911">None</t>
+      <t id="90912">Debug</t>
+      <t id="90913">Trace</t>
+    </page>
+  </add>
+</diff>

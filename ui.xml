@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon name="station_build_order" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../ui/core/addon.xsd">
+  <environment type="menus">
+    <dependency name="sn_mod_support_apis" />
+    <dependency name="ego_detailmonitor" />
+    <dependency name="lua_log_api" />
+    <dependency name="extra_ui_api" />
+    <file name="ui/station_build_order.lua" />
+  </environment>
+</addon>

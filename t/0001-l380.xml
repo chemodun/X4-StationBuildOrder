@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Station Build Order - Ukrainian text, page 1972092455 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092455" title="Station Build Order" descr="" voice="no">
+      <!-- mod identity -->
+      <t id="1">Station Build Order</t>
+      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Налагодження</t>
+      <t id="90910">Рівень налагодження</t>
+      <t id="90911">Відсутній</t>
+      <t id="90912">Налагодження</t>
+      <t id="90913">Трасування</t>
+    </page>
+  </add>
+</diff>

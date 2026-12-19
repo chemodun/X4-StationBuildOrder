@@ -46,8 +46,8 @@ Change the order in which a station builds its planned modules, right in the bui
 
 ## Installation
 
-You can download the latest version via Steam client - [Station Build Order](https://steamcommunity.com/sharedfiles/filedetails/?id=)
-Or you can do it via the Nexus Mods - [Station Build Order](https://www.nexusmods.com/x4foundations/mods/)
+You can download the latest version via Steam client - [Station Build Order](https://steamcommunity.com/sharedfiles/filedetails/?id=3859034727)
+Or you can do it via the Nexus Mods - [Station Build Order](https://www.nexusmods.com/x4foundations/mods/2681)
 
 ## Save state
 

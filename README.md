@@ -96,6 +96,11 @@ The build menu's **Undo** takes a whole move back in one press and **Redo** brin
 ![Undo: both modules back at 55 and 58, still selected](docs/images/reorder_undo.png)
 ![The plan panel close up: both modules back at 55 and 58](docs/images/panel_reorder_undo.png)
 
+The build menu keeps only its last 100 changes, two for each moved module. A reorder past them, as **Move to first** of both Claytronics Productions here, is undone or redone by moving its modules again: the line under the buttons says how many modules that moves, **Yes** moves them, **No** leaves the order as it is.
+
+![Undo after Move to first: the line under the buttons offers to move 34 modules again](docs/images/reorder_undo_again.png)
+![The plan panel close up: the offer with Yes and No under Done](docs/images/panel_reorder_undo_again.png)
+
 A new order needs the same wares as the old one. Here both Claytronics Productions move one place up and the order is confirmed: **Resources needed to complete changes** under **Build Resources** lists the same wares and amounts before and after.
 
 ![Before: the two Claytronics Productions near the end of the list, the resources needed](docs/images/panel_reorder_resources_before.png)![After Move up and Confirm module changes: each one place up, the same resources needed](docs/images/panel_reorder_resources_after.png)
@@ -108,6 +113,10 @@ The **Station Build Order** page in **Extension Options** holds:
 - The debug level for the game log: **None**, **Debug** (one line per reorder) or **Trace** (one line per module moved).
 
 ![The Station Build Order page in Extension Options](docs/images/options_page.png)
+
+## Videos
+
+- [Intro video](https://www.youtube.com/watch?v=tk-uqcZ621U)
 
 ## Credits
 

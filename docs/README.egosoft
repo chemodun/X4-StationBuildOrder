@@ -7,7 +7,7 @@ Change the order in which a station builds its planned modules, right in the bui
 [*] [b]Build order in the vanilla list[/b]: [b]Change build order[/b] numbers the modules the station has yet to build in the order the builder takes them, right in the build menu's own [b]Planned and Changed Modules[/b] list, and they are reordered there.
 [*] [b]Game paused while reordering[/b]: the game stays paused until the changes are confirmed or cancelled and [b]Done[/b] is pressed, so no module starts building in the middle of a new order.
 [*] [b]Nothing else changes meanwhile[/b]: until [b]Done[/b], modules cannot be added, removed, copied, dragged or rotated, plans cannot be loaded or imported, and loadouts cannot be edited; a line under the buttons says so when tried. [b]Undo[/b] and [b]Redo[/b] reach only the reorders until then.
-[*] [b]Station Architect[/b]: with it installed, [b]Change build order[/b] waits until its panel is collapsed and its run is over, and the panel cannot be expanded until [b]Done[/b].
+[*] [b]Station Architect[/b] (version [b]1.43[/b] or higher): with it installed, [b]Change build order[/b] waits until its panel is collapsed and its run is over, and the panel cannot be expanded until [b]Done[/b].
 [*] [b]Move up, Move down, Move to first, Move to last[/b]: select one module, or several with [b]Ctrl[/b] or [b]Shift[/b], and move them together; selected modules keep their order among themselves and stay selected after the move. By default they move as one set and keep the gaps between them, and a move the whole set cannot make is not available; with the option off, the gaps close up at the top or the bottom of the order.
 [*] [b]The plan stays the same[/b]: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 [*] [b]Checked after every reorder[/b]: when anything but the order came out different, the moves are undone and a line under the buttons says why.
@@ -140,7 +140,7 @@ The [b]Station Build Order[/b] page in [b]Extension Options[/b] holds:
 [/list]
 [size=130][u]Changelog[/u][/size]
 
-[size=125][u][1.00] - 2026-12-??[/u][/size]
+[size=125][u][1.00] - 2026-12-19[/u][/size]
 [list]
 [*] [b]Added[/b]
 [list]

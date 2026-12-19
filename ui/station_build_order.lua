@@ -20,6 +20,7 @@ ffi.cdef [[
   void RemoveFloatingSequenceFromConstructionPlan(UniverseID holomapid);
   void RemoveItemFromConstructionMap2(UniverseID holomapid, size_t itemidx, bool removesequence);
   void SetConstructionMapCollisionDetection(UniverseID holomapid, bool value);
+  void SetConstructionMapRenderTransformGizmo(UniverseID holomapid, bool value);
   void UndoConstructionMapChange(UniverseID holomapid);
 ]]
 
@@ -32,6 +33,11 @@ local PLAN_ENTRIES = ffi.typeof("UIConstructionPlanEntry[?]")
 -- a moved module must land within this of its old pose: metres, rotation matrix components
 local POS_TOLERANCE = 0.01
 local ROT_TOLERANCE = 0.001
+
+-- vanilla's plan, module and loadout edits, refused in the mode: menu functions (in 8.00 and 9.00), context menu modes
+local LOCKED_FUNCTIONS = { "buttonAddModule", "buttonCopyModule", "buttonEditLoadout", "buttonImport", "buttonRemoveModule",
+  "buttonResetModuleRotation", "dropdownDefaultLoadout", "dropdownLoad" }
+local LOCKED_CONTEXTS = { module = true, slot = true, equipment = true, importCP = true }
 
 ---@class StationBuildOrder
 ---@field menu table|nil
@@ -465,6 +471,8 @@ function sbo.EnterMode()
     sbo.mode.paused = true
   end
   sbo.selection, sbo.message = noSelection(), nil
+  -- no move or rotate handles: the build view takes no edits in the mode (picking is held off in onUpdate)
+  C.SetConstructionMapRenderTransformGizmo(menu.holomap, false)
   menu.extendEntry(menu.container, "planned", true)
   sbo.Debug("build order mode on at %s, game %s", tostring(GetComponentData(menu.container, "idcode")), sbo.mode.paused and "paused" or "was paused already")
   redisplay(false)
@@ -477,12 +485,23 @@ local function leaveMode()
   sbo.mode, sbo.shown = nil, nil
   sbo.selection, sbo.message = noSelection(), nil
   if mode.paused then Unpause() end
+  -- vanilla's own rule: no picking while the mouse is over a table
+  local menu = sbo.menu
+  menu.picking = menu.currentMouseOverTable == nil
+  menu.applySettings()
   sbo.Debug("build order mode off")
 end
 
 function sbo.LeaveMode()
   if sbo.run then return end
   leaveMode()
+  redisplay(false)
+end
+
+-- A vanilla edit of the plan, a module or a loadout, refused in the mode.
+local function refuse(what)
+  sbo.Debug("%s refused in the build order mode", what)
+  setMessage(sbo.menu, 1006, Color["text_warning"])
   redisplay(false)
 end
 
@@ -873,6 +892,8 @@ local function hookMenu()
 
   local onUpdate = menu.onUpdate
   menu.onUpdate = function(...)
+    -- vanilla applies it at once: no module is picked, dragged or right-clicked in the build view
+    if sbo.mode then menu.picking = false end
     onUpdate(...)
     if sbo.run then
       local ok, err = pcall(sbo.Tick)
@@ -887,6 +908,30 @@ local function hookMenu()
         end
       end
     end
+  end
+
+  local applySettings = menu.applySettings
+  menu.applySettings = function(...)
+    applySettings(...)
+    if sbo.mode and menu.holomap and menu.holomap ~= 0 then C.SetConstructionMapRenderTransformGizmo(menu.holomap, false) end
+  end
+
+  -- in the mode the plan changes only through the moves
+  for _, name in ipairs(LOCKED_FUNCTIONS) do
+    local fn = menu[name]
+    if type(fn) == "function" then
+      menu[name] = function(...)
+        if sbo.mode then return refuse(name) end
+        return fn(...)
+      end
+    else
+      sbo.Error("menu function %s not found, it is not locked in the build order mode", name)
+    end
+  end
+  local displayContextFrame = menu.displayContextFrame
+  menu.displayContextFrame = function(mode, ...)
+    if sbo.mode and LOCKED_CONTEXTS[mode] then return refuse(mode) end
+    return displayContextFrame(mode, ...)
   end
 
   local undoHelper = menu.undoHelper

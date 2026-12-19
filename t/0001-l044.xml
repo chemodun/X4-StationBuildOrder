@@ -15,7 +15,7 @@
 
       <!-- Build order (110-119) -->
       <t id="111">The station builds its planned modules in the order of their numbers under "{1001,7963}". Select modules there and move them, several with Ctrl or Shift: only the order changes, every module keeps its place, loadout and resources. Press "{1001,7919}" to keep the new order.</t>
-      <t id="112">Numbers the modules under "{1001,7963}" in the order the station builds them, ready to be moved, and pauses the game until "{1972092455,103}", so no module gets built while you reorder.</t>
+      <t id="112">Numbers the modules under "{1001,7963}" in the order the station builds them, ready to be moved, and pauses the game until "{1972092455,103}", so no module gets built while you reorder. Until then modules, plans and loadouts cannot be changed otherwise.</t>
       <t id="113">A fixed part of the plan: it keeps its place in the build order. No module can be moved in front of it; the modules before it can only be moved to the last places.</t>
       <t id="114">Ends the build order mode and the pause it started. While the plan has unconfirmed changes, press "{1001,7919}" or "{1001,7918}" first.</t>
 
@@ -26,6 +26,7 @@
       <t id="1003">The build order was not changed: %s. The plan could not be put back as it was: check it, or press "{1001,7918}".</t>
       <t id="1004">The build order cannot be changed here: it needs Extra UI API 1.07 or newer, reaching the build editor in this game version.</t>
       <t id="1005">The build order was not changed, as fixed parts of the plan would have to move: %s.</t>
+      <t id="1006">Modules, plans and loadouts cannot be changed while the build order is changed. Press "{1972092455,103}" first.</t>
       <t id="1010">the build editor refused to place %s again where it stands</t>
       <t id="1011">the plan changed while the modules were moving</t>
       <t id="1012">the station started building one of the modules</t>

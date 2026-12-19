@@ -6,6 +6,7 @@ Change the order in which a station builds its planned modules, right in the bui
 
 - **Build order in the vanilla list**: **Change build order** numbers the modules the station has yet to build in the order the builder takes them, right in the build menu's own **Planned and Changed Modules** list, and they are reordered there.
 - **Game paused while reordering**: the game stays paused until the changes are confirmed or cancelled and **Done** is pressed, so no module starts building in the middle of a new order.
+- **Nothing else changes meanwhile**: until **Done**, modules cannot be added, removed, copied, dragged or rotated, plans cannot be loaded or imported, and loadouts cannot be edited; a line under the buttons says so when tried.
 - **Move up, Move down, Move to first, Move to last**: select one module, or several with **Ctrl** or **Shift**, and move them together; selected modules keep their order among themselves and stay selected after the move.
 - **The plan stays the same**: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 - **Checked after every reorder**: when anything but the order came out different, the moves are undone and a line under the buttons says why.
@@ -59,7 +60,7 @@ Open the build menu of a station (**Station Configuration**). When the station h
 4. Press **Confirm module changes** to keep the new order, or **Cancel module changes** to drop it.
 5. Press **Done**: the numbers go and the game runs again. A game that was paused before stays paused. **Done** stays inactive while the plan has changes to confirm or cancel.
 
-The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view. After a move the selection follows the moved modules. Closing the build menu also ends the reordering and lets the game run again.
+The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view, which can be turned and zoomed but takes no edits until **Done**. After a move the selection follows the moved modules. Closing the build menu also ends the reordering and lets the game run again.
 
 ## Options
 

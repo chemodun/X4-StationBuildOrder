@@ -56,8 +56,8 @@ Change the order in which a station builds its planned modules, right in the bui
 [/list]
 [h2][b]Installation[/b][/h2]
 
-You can download the latest version via Steam client - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=]Station Build Order[/url]
-Or you can do it via the Nexus Mods - [url=https://www.nexusmods.com/x4foundations/mods/]Station Build Order[/url]
+You can download the latest version via Steam client - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859034727]Station Build Order[/url]
+Or you can do it via the Nexus Mods - [url=https://www.nexusmods.com/x4foundations/mods/2681]Station Build Order[/url]
 
 [h2][b]Save state[/b][/h2]
 
@@ -66,14 +66,48 @@ Or you can do it via the Nexus Mods - [url=https://www.nexusmods.com/x4foundatio
 [h2][b]Usage[/b][/h2]
 
 Open the build menu of a station ([b]Station Configuration[/b]). When the station has modules yet to build, the [b]Change build order[/b] button sits under the module list in the plan panel on the right.
+
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/build_menu_button.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_build_menu_button.png[/img]
 [list=1]
 [*] Press [b]Change build order[/b]: the game pauses, and the [b]Planned and Changed Modules[/b] list numbers the modules the station has yet to build, in the order it builds them. The move buttons and [b]Done[/b] take the button's place.
+[/list]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_mode.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_mode.png[/img]
+[list=1]
 [*] Select the modules to move: a click selects one, [b]Ctrl[/b]+click adds or removes one, [b]Shift[/b]+click selects a range.
+[/list]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_selected.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_selected.png[/img]
+[list=1]
 [*] Press [b]Move up[/b] or [b]Move down[/b] to move them one place, or [b]Move to first[/b] or [b]Move to last[/b] to move them to the top or to the bottom of the order. Modules selected at 5, 7 and 10 of 20 go to 1, 3 and 6 with [b]Move to first[/b]; with [b]Keep gaps between selected modules[/b] off they go to 1, 2 and 3.
+[/list]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_moved.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_moved.png[/img]
+[list=1]
 [*] Press [b]Confirm module changes[/b] to keep the new order, or [b]Cancel module changes[/b] to drop it.
+[/list]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_confirmed.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_confirmed.png[/img]
+[list=1]
 [*] Press [b]Done[/b]: the numbers go and the game runs again. A game that was paused before stays paused. [b]Done[/b] stays inactive while the plan has changes to confirm or cancel.
 [/list]
-The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view, which can be turned and zoomed but takes no edits until [b]Done[/b]. After a move the selection follows the moved modules, and a module whose number changed shows the one it had when [b]Change build order[/b] was pressed in square brackets, as in [b]4. [9][/b], until [b]Done[/b]. Closing the build menu also ends the reordering and lets the game run again.
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_done.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_done.png[/img]
+
+The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view, which can be turned and zoomed but takes no edits until [b]Done[/b]. After a move the selection follows the moved modules, and a module whose number changed shows the one it had when [b]Change build order[/b] was pressed in square brackets, as in [b]85. [55][/b], until [b]Done[/b]. Closing the build menu also ends the reordering and lets the game run again.
+
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_edit_refused.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_edit_refused.png[/img]
+
+The build menu's [b]Undo[/b] takes a whole move back in one press and [b]Redo[/b] brings it again, until [b]Confirm module changes[/b].
+
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_undo.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_undo.png[/img]
+
+A new order needs the same wares as the old one. Here both Claytronics Productions move one place up and the order is confirmed: [b]Resources needed to complete changes[/b] under [b]Build Resources[/b] lists the same wares and amounts before and after.
+
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_resources_before.png[/img][img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_resources_after.png[/img]
 
 [h2][b]Options[/b][/h2]
 
@@ -82,6 +116,8 @@ The [b]Station Build Order[/b] page in [b]Extension Options[/b] holds:
 [*] [b]Keep gaps between selected modules[/b] (on by default): selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and [b]Move to first[/b] and [b]Move to last[/b] put the modules together.
 [*] The debug level for the game log: [b]None[/b], [b]Debug[/b] (one line per reorder) or [b]Trace[/b] (one line per module moved).
 [/list]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/options_page.png[/img]
+
 [h2][b]Credits[/b][/h2]
 [list]
 [*] Author: Chem O`Dun, on [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Nexus Mods[/url] and [url=https://steamcommunity.com/id/chemodun/myworkshopfiles/?appid=392160]Steam Workshop[/url]

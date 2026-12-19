@@ -284,6 +284,19 @@ local function stepAll(holomap, n, undo)
   return true
 end
 
+-- reason: a text id filled into the message; name: a module name filled into the reason
+local function setMessage(menu, id, color, reason, name)
+  local msg = pageText(id)
+  if reason then
+    local why = pageText(reason)
+    if name then why = string.format(why, name) end
+    msg = string.format(msg, why)
+  elseif name then
+    msg = string.format(msg, name)
+  end
+  sbo.message = { container = menu.container, id = id, text = msg, color = color }
+end
+
 -- The build menu's Undo and Redo: a run goes back or comes again as a whole, and the steps a stopped run took back
 -- are not redone. True when handled here.
 function sbo.UndoRedo(undo)
@@ -315,7 +328,8 @@ function sbo.UndoRedo(undo)
   end
   table.remove(from)
   to[#to + 1] = group
-  sbo.message = nil
+  -- PreparePass drops it when nothing is left to confirm
+  setMessage(menu, 1001, Color["text_positive"])
   sbo.Debug("%s of a reorder: %d steps", undo and "undo" or "redo", group.steps)
   if sbo.mode then selectPicked(menu, undo and group.pickedBefore or group.pickedAfter) end
   redisplay(true)
@@ -488,19 +502,6 @@ local function moduleNames(macros)
     parts[i] = counts[m] > 1 and string.format("%s (%d)", name, counts[m]) or name
   end
   return table.concat(parts, ", ")
-end
-
--- reason: a text id filled into the message; name: a module name filled into the reason
-local function setMessage(menu, id, color, reason, name)
-  local msg = pageText(id)
-  if reason then
-    local why = pageText(reason)
-    if name then why = string.format(why, name) end
-    msg = string.format(msg, why)
-  elseif name then
-    msg = string.format(msg, name)
-  end
-  sbo.message = { container = menu.container, id = id, text = msg, color = color }
 end
 
 -- canReorder: a module can move, so the mode can be entered; in the mode, the order rows of this display
@@ -765,9 +766,10 @@ function sbo.Tick()
   run.changed = true
   table.remove(run.cur, pos)
   -- forced: the editor tests the drop against every entry but its snap partner, which a plan made by a script or
-  -- loaded from a file need not pass, while the place is the one the plan held
+  -- loaded from a file need not pass, while the place is the one the plan held; exact: a module left unlinked (its
+  -- neighbour removed) would snap to a free connection in reach and move, so it goes back unlinked
   C.SetConstructionMapCollisionDetection(run.holomap, false)
-  local placed = ExtraUI.PlaceConstructionMapFloating(run.holomap, pose, pose.rows, true)
+  local placed = ExtraUI.PlaceConstructionMapFloating(run.holomap, pose, pose.rows, true, true)
   menu.applySettings()
   if not placed then return fail(run, "editor") end
   local n = planCount(run.holomap)
@@ -779,8 +781,9 @@ function sbo.Tick()
   run.steps = run.steps + 1
   run.cur[#run.cur + 1] = rec
   sbo.Trace("moved %s from %d to %d, %s%s", rec.macro, pos, run.count,
-    placed.snapped and string.format("snapped to entry %s via %s", tostring(placed.entryIdx), tostring(placed.connection)) or "free",
-    placed.valid and "" or ", the editor's own test refused it")
+    placed.snapped and string.format("snapped to entry %s via %s", tostring(placed.entryIdx), tostring(placed.connection))
+    or (placed.unsnapped and "unlinked, the snap would have moved it" or "free"),
+    (placed.valid or placed.unsnapped) and "" or ", the editor's own test refused it")
   run.next = run.next + 1
   run.phase = "copy"
   if run.next > #run.moves then return finish(run) end

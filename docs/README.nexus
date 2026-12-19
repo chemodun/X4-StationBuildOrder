@@ -106,6 +106,11 @@ The build menu's [b]Undo[/b] takes a whole move back in one press and [b]Redo[/b
 [img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_undo.png[/img]
 [img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_undo.png[/img]
 
+The build menu keeps only its last 100 changes, two for each moved module. A reorder past them, as [b]Move to first[/b] of both Claytronics Productions here, is undone or redone by moving its modules again: the line under the buttons says how many modules that moves, [b]Yes[/b] moves them, [b]No[/b] leaves the order as it is.
+
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_undo_again.png[/img]
+[img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_undo_again.png[/img]
+
 A new order needs the same wares as the old one. Here both Claytronics Productions move one place up and the order is confirmed: [b]Resources needed to complete changes[/b] under [b]Build Resources[/b] lists the same wares and amounts before and after.
 
 [img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_resources_before.png[/img][img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_resources_after.png[/img]
@@ -119,6 +124,11 @@ The [b]Station Build Order[/b] page in [b]Extension Options[/b] holds:
 [/list]
 [img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/options_page.png[/img]
 
+[size=3][u][b]Videos[/b][/u][/size]
+[list]
+[*] Intro video
+[youtube]tk-uqcZ621U[/youtube]
+[/list]
 [size=3][u][b]Credits[/b][/u][/size]
 [list]
 [*] Author: Chem O`Dun, on [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Nexus Mods[/url] and [url=https://steamcommunity.com/id/chemodun/myworkshopfiles/?appid=392160]Steam Workshop[/url]

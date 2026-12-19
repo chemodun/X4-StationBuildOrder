@@ -6,14 +6,14 @@ Change the order in which a station builds its planned modules, right in the bui
 [list]
 [*] [b]Build order in the vanilla list[/b]: [b]Change build order[/b] numbers the modules the station has yet to build in the order the builder takes them, right in the build menu's own [b]Planned and Changed Modules[/b] list, and they are reordered there.
 [*] [b]Game paused while reordering[/b]: the game stays paused until the changes are confirmed or cancelled and [b]Done[/b] is pressed, so no module starts building in the middle of a new order.
-[*] [b]Nothing else changes meanwhile[/b]: until [b]Done[/b], modules cannot be added, removed, copied, dragged or rotated, plans cannot be loaded or imported, and loadouts cannot be edited; a line under the buttons says so when tried.
+[*] [b]Nothing else changes meanwhile[/b]: until [b]Done[/b], modules cannot be added, removed, copied, dragged or rotated, plans cannot be loaded or imported, and loadouts cannot be edited; a line under the buttons says so when tried. [b]Undo[/b] and [b]Redo[/b] reach only the reorders until then.
 [*] [b]Station Architect[/b]: with it installed, [b]Change build order[/b] waits until its panel is collapsed and its run is over, and the panel cannot be expanded until [b]Done[/b].
 [*] [b]Move up, Move down, Move to first, Move to last[/b]: select one module, or several with [b]Ctrl[/b] or [b]Shift[/b], and move them together; selected modules keep their order among themselves and stay selected after the move. By default they move as one set and keep the gaps between them, and a move the whole set cannot make is not available; with the option off, the gaps close up at the top or the bottom of the order.
 [*] [b]The plan stays the same[/b]: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 [*] [b]Checked after every reorder[/b]: when anything but the order came out different, the moves are undone and a line under the buttons says why.
 [*] [b]Any plan[/b]: modules of a plan loaded from a file or made by a script move as well, also where the build editor would not let you place them by hand today.
-[*] [b]Undo and Redo[/b]: the build menu's [b]Undo[/b] takes a whole reorder back in one press, [b]Redo[/b] brings it again.
-[*] [b]Vanilla confirm[/b]: nothing reaches the station until [b]Confirm module changes[/b] is pressed; [b]Cancel module changes[/b] and closing the menu discard the new order as they discard any other change.
+[*] [b]Undo and Redo[/b]: the build menu's [b]Undo[/b] takes a whole reorder back in one press, [b]Redo[/b] brings it again, however long ago it was made, until [b]Confirm module changes[/b].
+[*] [b]Vanilla confirm[/b]: nothing reaches the station until [b]Confirm module changes[/b] is pressed; [b]Cancel module changes[/b] and closing the menu discard the new order as they discard any other change. Moves that bring the order back to the confirmed one, by [b]Undo[/b], [b]Redo[/b] or moves that cancel each other out, leave nothing to confirm.
 [*] Works for a station under construction, a station being extended and a plan that is not confirmed yet.
 [/list]
 [size=3][u][b]Limitations[/b][/u][/size]
@@ -22,8 +22,9 @@ Change the order in which a station builds its planned modules, right in the bui
 [*] A reorder takes about one frame per module that has to change place, so moving one module to the first place of a long list takes a moment; the progress shows under the buttons.
 [*] Fixed parts of a plan show greyed and keep their place in the build order: no module can move in front of them, and the modules before them can only move to the last places. A reorder that would need one says so by name and changes nothing.
 [*] A module that comes to be built before the module it was attached to stays at its place, but unattached in the plan; the module it was attached to attaches to another neighbour where it can.
+[*] When the plan already had unconfirmed changes as [b]Change build order[/b] was pressed, an order that comes back to the one it had then still counts as changed, as the modules moved on the way do for the build menu: a line under the buttons says so, and [b]Done[/b] waits for [b]Confirm module changes[/b] or [b]Cancel module changes[/b].
 [/list]
-[quote][b]Notice:[/b] the build menu keeps only its last 100 changes, and a reorder makes two for each module it moves. A reorder that moved more than 50 modules, or one followed by others that together made more than 100 changes, can no longer be undone: [b]Undo[/b] says so and changes nothing. [b]Confirm module changes[/b] clears the build menu's [b]Undo[/b] as well. [b]Cancel module changes[/b] always goes back to the plan as last confirmed.[/quote]
+[quote][b]Notice:[/b] the build menu keeps only its last 100 changes, and a reorder makes two for each module it moves. A reorder that moved more than 50 modules, or one followed by others that together made more than 100 changes, is undone or redone by moving its modules again: a line under the buttons says how many modules that moves and asks first. That takes as long as a reorder and works only until [b]Done[/b]. [b]Confirm module changes[/b] ends [b]Undo[/b] and [b]Redo[/b], as it does for any other change. [b]Cancel module changes[/b] always goes back to the plan as last confirmed.[/quote]
 
 [size=3][u][b]Requirements[/b][/u][/size]
 [list]

@@ -4,8 +4,45 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">Stations-Baureihenfolge</t>
+      <t id="2">Ordne die Module, die eine Station noch bauen muss, direkt im Stationsbaumenü neu. Module, Positionen, Ausrüstungen und Ressourcen bleiben, wie sie sind.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Ganz nach oben</t>
+      <t id="101">Ganz nach unten</t>
+      <t id="102">Baureihenfolge ändern</t>
+      <t id="103">Fertig</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">Die Station baut ihre geplanten Module in der Reihenfolge ihrer Nummern unter "{1001,7963}". Wähle dort Module aus und verschiebe sie, mehrere bei gedrückter Strg- oder Umschalttaste: Nur die Reihenfolge ändert sich, jedes Modul behält seine Position, Ausrüstung und Ressourcen. Eine Zahl in eckigen Klammern ist die Nummer, die das Modul hatte, als "{1972092455,102}" gedrückt wurde. Drücke "{1001,7919}", um die neue Reihenfolge zu behalten.</t>
+      <t id="112">Nummeriert die Module unter "{1001,7963}" in der Reihenfolge, in der die Station sie baut, bereit zum Verschieben, und pausiert das Spiel, bis "{1972092455,103}" gedrückt wird, damit kein Modul gebaut wird, während du umsortierst. Bis dahin lassen sich Module, Pläne und Ausrüstungen nicht anderweitig ändern.</t>
+      <t id="113">Ein fester Teil des Plans: Er behält seinen Platz in der Baureihenfolge. Kein Modul kann vor ihn verschoben werden; die Module davor können nur auf die letzten Plätze verschoben werden.</t>
+      <t id="114">Beendet den Baureihenfolge-Modus und die Pause, die er gestartet hat. Solange der Plan unbestätigte Änderungen hat, drücke zuerst "{1001,7919}" oder "{1001,7918}".</t>
+      <t id="115">Kann nicht ausgeklappt werden, solange die Baureihenfolge geändert wird. Drücke zuerst "{1972092455,103}".</t>
+      <t id="116">Nicht, solange das Panel "{1972092448,100}" ausgeklappt ist oder arbeitet: Klappe es ein oder warte, bis sein Lauf endet.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Module werden verschoben: %s von %s</t>
+      <t id="1001">Die Baureihenfolge wurde geändert. Drücke "{1001,7919}", um sie zu behalten.</t>
+      <t id="1002">Die Baureihenfolge wurde nicht geändert: %s. Der Plan ist unverändert.</t>
+      <t id="1003">Die Baureihenfolge wurde nicht geändert: %s. Der Plan konnte nicht wiederhergestellt werden: Prüfe ihn oder drücke "{1001,7918}".</t>
+      <t id="1004">Die Baureihenfolge kann hier nicht geändert werden: Entweder ist Extra UI API älter als 1.07, oder sie erreicht den Baueditor in dieser Spielversion nicht.</t>
+      <t id="1005">Die Baureihenfolge wurde nicht geändert, da feste Teile des Plans verschoben werden müssten: %s.</t>
+      <t id="1006">Module, Pläne und Ausrüstungen können nicht geändert werden, solange die Baureihenfolge geändert wird. Drücke zuerst "{1972092455,103}".</t>
+      <t id="1007">Das Stationsbaumenü enthält die Änderungen dieser Umsortierung nicht mehr: Es behält nur seine letzten 100, zwei für jedes verschobene Modul. Drücke "{1972092455,102}", um sie rückgängig zu machen oder zu wiederholen, indem ihre Module erneut verschoben werden.</t>
+      <t id="1008">Das Stationsbaumenü enthält die Änderungen dieser Umsortierung nicht mehr: Es behält nur seine letzten 100, zwei für jedes verschobene Modul. Rückgängig machen, indem ihre Module erneut verschoben werden? Zu verschiebende Module: %s.</t>
+      <t id="1009">Das Stationsbaumenü enthält die Änderungen dieser Umsortierung nicht mehr: Es behält nur seine letzten 100, zwei für jedes verschobene Modul. Wiederholen, indem ihre Module erneut verschoben werden? Zu verschiebende Module: %s.</t>
+      <t id="1010">der Baueditor lehnte es ab, %s erneut an derselben Stelle zu platzieren</t>
+      <t id="1011">der Plan hat sich geändert, während die Module verschoben wurden</t>
+      <t id="1012">die Station hat mit dem Bau eines der Module begonnen</t>
+      <t id="1013">der Plan nach dem Verschieben weicht vom Plan davor ab</t>
+      <t id="1014">der Baueditor war nicht erreichbar</t>
+      <t id="1020">Die Baureihenfolge ist wieder wie beim Drücken von "{1972092455,102}", aber die unterwegs verschobenen Module gelten weiterhin als geändert. Drücke "{1001,7919}" oder "{1001,7918}".</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">Baureihenfolge</t>
+      <t id="90001">Lücken zwischen ausgewählten Modulen beibehalten</t>
+      <t id="90002">Ein: Ausgewählte Module bewegen sich als eine Gruppe und behalten die Lücken zwischen sich; ein Schritt, den die ganze Gruppe nicht machen kann, ist nicht verfügbar. Aus: Die Lücken schließen sich, sobald das äußerste Modul den Anfang oder das Ende der Reihenfolge erreicht, und "{1972092455,100}" und "{1972092455,101}" rücken die Module zusammen.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debug</t>

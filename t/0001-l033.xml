@@ -4,8 +4,45 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">Ordre de construction de station</t>
+      <t id="2">Réordonnez les modules qu'une station doit encore construire, directement dans le menu de construction. Modules, positions, chargements et ressources restent inchangés.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Placer en premier</t>
+      <t id="101">Placer en dernier</t>
+      <t id="102">Changer l'ordre de construction</t>
+      <t id="103">Terminé</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">La station construit ses modules prévus dans l'ordre de leurs numéros sous "{1001,7963}". Sélectionnez-y des modules et déplacez-les, plusieurs avec Ctrl ou Maj : seul l'ordre change, chaque module garde sa place, son chargement et ses ressources. Un numéro entre crochets est le numéro qu'avait le module lors de l'appui sur "{1972092455,102}". Appuyez sur "{1001,7919}" pour garder le nouvel ordre.</t>
+      <t id="112">Numérote les modules sous "{1001,7963}" dans l'ordre où la station les construit, prêts à être déplacés, et met le jeu en pause jusqu'à l'appui sur "{1972092455,103}", pour qu'aucun module ne soit construit pendant le réordonnancement. D'ici là, modules, plans et chargements ne peuvent pas être modifiés autrement.</t>
+      <t id="113">Une partie fixe du plan : elle garde sa place dans l'ordre de construction. Aucun module ne peut être placé devant elle ; les modules qui la précèdent ne peuvent être déplacés qu'aux dernières places.</t>
+      <t id="114">Quitte le mode d'ordre de construction et la pause qu'il a déclenchée. Si le plan comporte des modifications non confirmées, appuyez d'abord sur "{1001,7919}" ou "{1001,7918}".</t>
+      <t id="115">Impossible de développer le panneau pendant le changement de l'ordre de construction. Appuyez d'abord sur "{1972092455,103}".</t>
+      <t id="116">Indisponible tant que le panneau "{1972092448,100}" est développé ou actif : réduisez-le ou attendez la fin de son exécution.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Déplacement des modules : %s sur %s</t>
+      <t id="1001">L'ordre de construction a changé. Appuyez sur "{1001,7919}" pour le garder.</t>
+      <t id="1002">L'ordre de construction n'a pas été changé : %s. Le plan est resté tel quel.</t>
+      <t id="1003">L'ordre de construction n'a pas été changé : %s. Le plan n'a pas pu être rétabli tel qu'il était : vérifiez-le ou appuyez sur "{1001,7918}".</t>
+      <t id="1004">L'ordre de construction ne peut pas être changé ici : soit Extra UI API est antérieur à 1.07, soit il ne peut pas accéder à l'éditeur de construction dans cette version du jeu.</t>
+      <t id="1005">L'ordre de construction n'a pas été changé, car des parties fixes du plan auraient dû être déplacées : %s.</t>
+      <t id="1006">Modules, plans et chargements ne peuvent pas être modifiés pendant le changement de l'ordre de construction. Appuyez d'abord sur "{1972092455,103}".</t>
+      <t id="1007">Le menu de construction ne conserve plus les modifications de ce réordonnancement : il ne garde que ses 100 dernières, deux par module déplacé. Appuyez sur "{1972092455,102}" pour le défaire ou le refaire en déplaçant à nouveau ses modules.</t>
+      <t id="1008">Le menu de construction ne conserve plus les modifications de ce réordonnancement : il ne garde que ses 100 dernières, deux par module déplacé. Le défaire en déplaçant à nouveau ses modules ? Modules à déplacer : %s.</t>
+      <t id="1009">Le menu de construction ne conserve plus les modifications de ce réordonnancement : il ne garde que ses 100 dernières, deux par module déplacé. Le refaire en déplaçant à nouveau ses modules ? Modules à déplacer : %s.</t>
+      <t id="1010">l'éditeur de construction a refusé de replacer %s à sa place actuelle</t>
+      <t id="1011">le plan a changé pendant le déplacement des modules</t>
+      <t id="1012">la station a commencé à construire l'un des modules</t>
+      <t id="1013">le plan après le déplacement diffère du plan d'avant</t>
+      <t id="1014">l'éditeur de construction était inaccessible</t>
+      <t id="1020">L'ordre de construction est revenu à ce qu'il était lors de l'appui sur "{1972092455,102}", mais les modules déplacés entre-temps comptent toujours comme modifiés. Appuyez sur "{1001,7919}" ou "{1001,7918}".</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">Ordre de construction</t>
+      <t id="90001">Conserver les écarts entre les modules sélectionnés</t>
+      <t id="90002">Activé : les modules sélectionnés se déplacent comme un seul ensemble et conservent les écarts entre eux ; un déplacement que l'ensemble entier ne peut pas faire n'est pas disponible. Désactivé : les écarts se resserrent quand le module en bout de sélection atteint le haut ou le bas de l'ordre, et "{1972092455,100}" et "{1972092455,101}" regroupent les modules.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Débogage</t>

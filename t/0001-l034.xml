@@ -4,8 +4,45 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">Orden de construcción de estaciones</t>
+      <t id="2">Reordena los módulos que una estación aún tiene que construir, directamente en el menú de construcción. Módulos, posiciones, plantillas y recursos quedan como están.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Mover al inicio</t>
+      <t id="101">Mover al final</t>
+      <t id="102">Cambiar orden de construcción</t>
+      <t id="103">Hecho</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">La estación construye sus módulos planeados en el orden de sus números en "{1001,7963}". Selecciona allí módulos y muévelos, varios con Ctrl o Shift: solo cambia el orden, cada módulo conserva su lugar, su plantilla y sus recursos. Un número entre corchetes es el número que tenía el módulo al presionar "{1972092455,102}". Presiona "{1001,7919}" para conservar el nuevo orden.</t>
+      <t id="112">Numera los módulos de "{1001,7963}" en el orden en que la estación los construye, listos para moverlos, y pausa el juego hasta que presiones "{1972092455,103}", para que no se construya ningún módulo mientras los reordenas. Hasta entonces, los módulos, los planes y las plantillas no se pueden cambiar de otra forma.</t>
+      <t id="113">Una parte fija del plan: conserva su lugar en el orden de construcción. Ningún módulo puede moverse delante de ella; los módulos anteriores a ella solo pueden moverse a los últimos lugares.</t>
+      <t id="114">Termina el modo de orden de construcción y la pausa que inició. Si el plan tiene cambios sin confirmar, presiona primero "{1001,7919}" o "{1001,7918}".</t>
+      <t id="115">No se puede ampliar mientras se cambia el orden de construcción. Presiona primero "{1972092455,103}".</t>
+      <t id="116">No disponible mientras el panel "{1972092448,100}" esté ampliado o en funcionamiento: contráelo o espera a que termine su ejecución.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Moviendo módulos: %s de %s</t>
+      <t id="1001">El orden de construcción ha cambiado. Presiona "{1001,7919}" para conservarlo.</t>
+      <t id="1002">El orden de construcción no se ha cambiado: %s. El plan está como estaba.</t>
+      <t id="1003">El orden de construcción no se ha cambiado: %s. No se ha podido devolver el plan a como estaba: revísalo o presiona "{1001,7918}".</t>
+      <t id="1004">El orden de construcción no se puede cambiar aquí: o bien Extra UI API es anterior a la 1.07, o bien no puede acceder al editor de construcción en esta versión del juego.</t>
+      <t id="1005">El orden de construcción no se ha cambiado, ya que tendrían que moverse partes fijas del plan: %s.</t>
+      <t id="1006">Los módulos, los planes y las plantillas no se pueden cambiar mientras se cambia el orden de construcción. Presiona primero "{1972092455,103}".</t>
+      <t id="1007">El menú de construcción ya no conserva los cambios de esta reordenación: solo guarda sus últimos 100, dos por cada módulo movido. Presiona "{1972092455,102}" para deshacerla o rehacerla moviendo de nuevo sus módulos.</t>
+      <t id="1008">El menú de construcción ya no conserva los cambios de esta reordenación: solo guarda sus últimos 100, dos por cada módulo movido. ¿Deshacerla moviendo de nuevo sus módulos? Módulos a mover: %s.</t>
+      <t id="1009">El menú de construcción ya no conserva los cambios de esta reordenación: solo guarda sus últimos 100, dos por cada módulo movido. ¿Rehacerla moviendo de nuevo sus módulos? Módulos a mover: %s.</t>
+      <t id="1010">el editor de construcción se negó a colocar de nuevo %s donde está</t>
+      <t id="1011">el plan cambió mientras se movían los módulos</t>
+      <t id="1012">la estación empezó a construir uno de los módulos</t>
+      <t id="1013">el plan tras el movimiento difiere del plan anterior</t>
+      <t id="1014">no se pudo acceder al editor de construcción</t>
+      <t id="1020">El orden de construcción ha vuelto a como estaba al presionar "{1972092455,102}", pero los módulos movidos por el camino siguen contando como cambiados. Presiona "{1001,7919}" o "{1001,7918}".</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">Orden de construcción</t>
+      <t id="90001">Mantener los huecos entre los módulos seleccionados</t>
+      <t id="90002">Activado: los módulos seleccionados se mueven como un solo conjunto y mantienen los huecos entre ellos; un movimiento que el conjunto entero no puede hacer no está disponible. Desactivado: los huecos se cierran cuando el módulo del extremo llega al principio o al final del orden, y "{1972092455,100}" y "{1972092455,101}" juntan los módulos.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Depuración</t>

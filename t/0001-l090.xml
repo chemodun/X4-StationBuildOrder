@@ -4,8 +4,45 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">İstasyon İnşa Sırası</t>
+      <t id="2">Bir istasyonun henüz inşa etmediği modülleri doğrudan inşaat menüsünde yeniden sıralayın. Modüller, konumlar, teçhizatlar ve kaynaklar olduğu gibi kalır.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">En başa taşı</t>
+      <t id="101">En sona taşı</t>
+      <t id="102">İnşa sırasını değiştir</t>
+      <t id="103">Bitti</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">İstasyon, planlanan modüllerini '{1001,7963}' listesindeki numara sırasına göre inşa eder. Orada modülleri seçip taşıyın, Ctrl veya Shift ile birkaçını birden seçebilirsiniz. Yalnızca sıra değişir: her modül yerini, teçhizatını ve kaynaklarını korur. Köşeli parantez içindeki sayı, '{1972092455,102}' düğmesine basıldığı andaki modül numarasıdır. Yeni sırayı korumak için '{1001,7919}' düğmesine basın.</t>
+      <t id="112">'{1001,7963}' listesindeki modülleri istasyonun inşa edeceği sırayla numaralandırıp taşınmaya hazırlar ve '{1972092455,103}' düğmesine basılana kadar oyunu duraklatır; böylece siz sıralamayı değiştirirken hiçbir modül inşa edilmez. O zamana kadar modüller, planlar ve teçhizatlar başka şekilde değiştirilemez.</t>
+      <t id="113">Planın sabit bir parçası: inşa sırasındaki yerini korur. Hiçbir modül önüne taşınamaz; ondan önceki modüller yalnızca son sıralara taşınabilir.</t>
+      <t id="114">İnşa sırası modunu ve başlattığı duraklatmayı sonlandırır. Planda onaylanmamış değişiklikler varken önce '{1001,7919}' veya '{1001,7918}' düğmesine basın.</t>
+      <t id="115">İnşa sırası değiştirilirken genişletilemez. Önce '{1972092455,103}' düğmesine basın.</t>
+      <t id="116">'{1972092448,100}' paneli genişletilmişken veya çalışırken kullanılamaz: paneli daraltın ya da çalışmasının bitmesini bekleyin.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Modüller taşınıyor: %s / %s</t>
+      <t id="1001">İnşa sırası değiştirildi. Korumak için '{1001,7919}' düğmesine basın.</t>
+      <t id="1002">İnşa sırası değiştirilmedi: %s. Plan olduğu gibi kaldı.</t>
+      <t id="1003">İnşa sırası değiştirilmedi: %s. Plan eski haline getirilemedi: planı kontrol edin veya '{1001,7918}' düğmesine basın.</t>
+      <t id="1004">İnşa sırası burada değiştirilemez: ya Extra UI API 1.07'den eski ya da bu oyun sürümünde inşaat düzenleyicisine erişemiyor.</t>
+      <t id="1005">Planın sabit parçalarının taşınması gerekeceğinden inşa sırası değiştirilmedi: %s.</t>
+      <t id="1006">İnşa sırası değiştirilirken modüller, planlar ve teçhizatlar değiştirilemez. Önce '{1972092455,103}' düğmesine basın.</t>
+      <t id="1007">İnşaat menüsü bu yeniden sıralamanın değişikliklerini artık tutmuyor: yalnızca son 100 değişikliği saklar, taşınan her modül için iki tane. Bu yeniden sıralamayı modüllerini yeniden taşıyarak geri almak veya yinelemek için '{1972092455,102}' düğmesine basın.</t>
+      <t id="1008">İnşaat menüsü bu yeniden sıralamanın değişikliklerini artık tutmuyor: yalnızca son 100 değişikliği saklar, taşınan her modül için iki tane. Bu yeniden sıralama, %s modül yeniden taşınarak geri alınsın mı?</t>
+      <t id="1009">İnşaat menüsü bu yeniden sıralamanın değişikliklerini artık tutmuyor: yalnızca son 100 değişikliği saklar, taşınan her modül için iki tane. Bu yeniden sıralama, %s modül yeniden taşınarak yinelensin mi?</t>
+      <t id="1010">%s, bulunduğu yere yeniden yerleştirilirken inşaat düzenleyicisi tarafından reddedildi</t>
+      <t id="1011">modüller taşınırken plan değişti</t>
+      <t id="1012">istasyon modüllerden birini inşa etmeye başladı</t>
+      <t id="1013">taşımadan sonraki plan, önceki plandan farklı</t>
+      <t id="1014">inşaat düzenleyicisine erişilemedi</t>
+      <t id="1020">İnşa sırası, '{1972092455,102}' düğmesine basıldığı andaki haline döndü, ancak bu arada taşınan modüller hâlâ değiştirilmiş sayılıyor. '{1001,7919}' veya '{1001,7918}' düğmesine basın.</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">İnşa Sırası</t>
+      <t id="90001">Seçili modüller arasındaki boşlukları koru</t>
+      <t id="90002">Açık: seçili modüller tek bir grup olarak taşınır ve aralarındaki boşlukları korur; tüm grubun yapamayacağı bir taşıma kullanılamaz. Kapalı: en dıştaki modül sıranın başına veya sonuna ulaştığında boşluklar kapanır ve '{1972092455,100}' ile '{1972092455,101}' modülleri bir araya getirir.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Hata Ayıklama</t>

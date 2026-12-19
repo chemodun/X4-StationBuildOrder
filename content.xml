@@ -13,49 +13,49 @@
     description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
   <!-- French -->
   <text language="33"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Réordonnez les modules qu'une station doit encore construire, directement dans le menu de construction. Modules, positions, chargements et ressources restent inchangés."></text>
   <!-- Spanish -->
   <text language="34"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Reordena los módulos que una estación aún tiene que construir, directamente en el menú de construcción. Módulos, posiciones, plantillas y recursos quedan como están."></text>
   <!-- Italian -->
   <text language="39"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Riordina i moduli che una stazione deve ancora costruire, direttamente nel menu di costruzione. Moduli, posizioni, configurazioni e risorse restano come sono."></text>
   <!-- Czech -->
   <text language="42"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Změňte pořadí modulů, které má stanice teprve postavit, přímo v nabídce Stavba stanice. Moduly, pozice, výzbroj a suroviny zůstanou beze změny."></text>
   <!-- English -->
   <text language="44"
     description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
   <!-- Polish -->
   <text language="48"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Zmieniaj kolejność modułów, które stacja ma jeszcze zbudować, bezpośrednio w menu budowy stacji. Moduły, pozycje, konfiguracje i surowce pozostają bez zmian."></text>
   <!-- German -->
   <text language="49"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Ordne die Module, die eine Station noch bauen muss, direkt im Stationsbaumenü neu. Module, Positionen, Ausrüstungen und Ressourcen bleiben, wie sie sind."></text>
   <!-- Portuguese -->
   <text language="55"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Reordene os módulos que uma estação ainda vai construir, direto no menu de construção. Módulos, posições, carregamentos e recursos ficam como estão."></text>
   <!-- Japanese -->
   <text language="81"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="ステーションがまだ建築していないモジュールの順序を、建築メニューの中で直接並べ替えます。モジュール、位置、兵装、資源はそのまま変わりません。"></text>
   <!-- Korean -->
   <text language="82"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="스테이션이 아직 건설하지 않은 모듈의 순서를 건설 메뉴에서 바로 바꿉니다. 모듈, 위치, 로드아웃, 자원은 그대로 유지됩니다."></text>
   <!-- Chinese Simplified -->
   <text language="86"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="直接在建筑菜单中调整空间站尚未建造的模块的顺序。模块、位置、配置和资源均保持不变。"></text>
   <!-- Chinese Traditional -->
   <text language="88"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="直接在建築選單中調整空間站尚未建造的模塊的順序。模塊、位置、配置和資源均保持不變。"></text>
   <!-- Turkish -->
   <text language="90"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Bir istasyonun henüz inşa etmediği modülleri doğrudan inşaat menüsünde yeniden sıralayın. Modüller, konumlar, teçhizatlar ve kaynaklar olduğu gibi kalır."></text>
   <!-- Bulgarian -->
   <text language="359"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Пренаредете модулите, които станцията тепърва ще строи, направо в менюто за строеж. Модулите, позициите, оборудването и ресурсите остават непроменени."></text>
   <!-- Ukrainian -->
   <text language="380"
-    description="Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are."></text>
+    description="Змінюйте порядок модулів, які станція ще має побудувати, прямо в меню плану побудови. Модулі, позиції, конфігурації та ресурси лишаються без змін."></text>
   <dependency version="800"></dependency>
   <dependency id="ws_2042901274" optional="false" name="SirNukes Mod Support APIs" version="195"></dependency>
   <dependency id="ws_3715253556" optional="false" name="Options Helper" version="110"></dependency>

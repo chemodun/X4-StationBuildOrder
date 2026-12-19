@@ -4,8 +4,45 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">Ordem de Construção da Estação</t>
+      <t id="2">Reordene os módulos que uma estação ainda vai construir, direto no menu de construção. Módulos, posições, carregamentos e recursos ficam como estão.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Subir ao início</t>
+      <t id="101">Descer ao fim</t>
+      <t id="102">Alterar ordem de construção</t>
+      <t id="103">Pronto</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">A estação constrói seus módulos planejados na ordem dos números em '{1001,7963}'. Selecione módulos ali e mova-os, vários com Ctrl ou Shift: só a ordem muda, cada módulo mantém sua posição, carregamento e recursos. Um número entre colchetes é o número do módulo quando '{1972092455,102}' foi pressionado. Pressione '{1001,7919}' para manter a nova ordem.</t>
+      <t id="112">Numera os módulos em '{1001,7963}' na ordem em que a estação os constrói, prontos para serem movidos, e pausa o jogo até que '{1972092455,103}' seja pressionado, para que nenhum módulo seja construído enquanto você reordena. Até lá, módulos, planos e carregamentos não podem ser alterados de outra forma.</t>
+      <t id="113">Uma parte fixa do plano: ela mantém seu lugar na ordem de construção. Nenhum módulo pode ser movido para antes dela; os módulos antes dela só podem ser movidos para os últimos lugares.</t>
+      <t id="114">Encerra o modo de ordem de construção e a pausa que ele iniciou. Enquanto o plano tiver mudanças não confirmadas, pressione '{1001,7919}' ou '{1001,7918}' primeiro.</t>
+      <t id="115">Não pode ser expandido enquanto a ordem de construção está sendo alterada. Pressione '{1972092455,103}' primeiro.</t>
+      <t id="116">Não enquanto o painel '{1972092448,100}' estiver expandido ou em execução: recolha-o ou aguarde o fim da execução.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Movendo módulos: %s de %s</t>
+      <t id="1001">A ordem de construção foi alterada. Pressione '{1001,7919}' para mantê-la.</t>
+      <t id="1002">A ordem de construção não foi alterada: %s. O plano está como estava.</t>
+      <t id="1003">A ordem de construção não foi alterada: %s. Não foi possível restaurar o plano como estava: verifique-o ou pressione '{1001,7918}'.</t>
+      <t id="1004">A ordem de construção não pode ser alterada aqui: ou a Extra UI API é anterior à 1.07, ou ela não consegue acessar o editor de construção nesta versão do jogo.</t>
+      <t id="1005">A ordem de construção não foi alterada, pois partes fixas do plano teriam de se mover: %s.</t>
+      <t id="1006">Módulos, planos e carregamentos não podem ser alterados enquanto a ordem de construção está sendo alterada. Pressione '{1972092455,103}' primeiro.</t>
+      <t id="1007">O menu de construção não guarda mais as mudanças desta reordenação: ele mantém só as últimas 100, duas para cada módulo movido. Pressione '{1972092455,102}' para desfazê-la ou refazê-la movendo seus módulos de novo.</t>
+      <t id="1008">O menu de construção não guarda mais as mudanças desta reordenação: ele mantém só as últimas 100, duas para cada módulo movido. Desfazer a reordenação movendo seus módulos de novo? Módulos a mover: %s.</t>
+      <t id="1009">O menu de construção não guarda mais as mudanças desta reordenação: ele mantém só as últimas 100, duas para cada módulo movido. Refazer a reordenação movendo seus módulos de novo? Módulos a mover: %s.</t>
+      <t id="1010">o editor de construção se recusou a colocar %s de novo onde está</t>
+      <t id="1011">o plano mudou enquanto os módulos se moviam</t>
+      <t id="1012">a estação começou a construir um dos módulos</t>
+      <t id="1013">o plano depois da movimentação difere do plano anterior</t>
+      <t id="1014">não foi possível acessar o editor de construção</t>
+      <t id="1020">A ordem de construção voltou a ser como era quando '{1972092455,102}' foi pressionado, mas os módulos movidos no caminho ainda contam como alterados. Pressione '{1001,7919}' ou '{1001,7918}'.</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">Ordem de construção</t>
+      <t id="90001">Manter os espaços entre os módulos selecionados</t>
+      <t id="90002">Ativado: os módulos selecionados se movem como um conjunto e mantêm os espaços entre eles; um movimento que o conjunto inteiro não pode fazer fica indisponível. Desativado: os espaços se fecham quando o módulo mais externo chega ao topo ou ao fim da ordem, e '{1972092455,100}' e '{1972092455,101}' juntam os módulos.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Depuração</t>

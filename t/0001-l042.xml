@@ -4,8 +4,45 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">Pořadí stavby stanic</t>
+      <t id="2">Změňte pořadí modulů, které má stanice teprve postavit, přímo v nabídce Stavba stanice. Moduly, pozice, výzbroj a suroviny zůstanou beze změny.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Posunout na začátek</t>
+      <t id="101">Posunout na konec</t>
+      <t id="102">Změnit pořadí stavby</t>
+      <t id="103">Hotovo</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">Stanice staví své plánované moduly v pořadí jejich čísel v seznamu "{1001,7963}". Vyberte tam moduly a posuňte je, více najednou se stisknutou klávesou Ctrl nebo Shift: mění se jen pořadí, každý modul si ponechá svou pozici, výzbroj i suroviny. Číslo v hranatých závorkách je číslo, které modul měl při stisknutí "{1972092455,102}". Nové pořadí zachováte stisknutím "{1001,7919}".</t>
+      <t id="112">Očísluje moduly v seznamu "{1001,7963}" v pořadí, v jakém je stanice staví, připraví je k posunutí a pozastaví hru až do stisknutí "{1972092455,103}", aby se během přeřazování nepostavil žádný modul. Do té doby nelze moduly, plány a výzbroj měnit jiným způsobem.</t>
+      <t id="113">Pevná část plánu: zachovává si své místo v pořadí stavby. Před ni nelze posunout žádný modul; moduly před ní lze posunout jen na poslední místa.</t>
+      <t id="114">Ukončí režim změny pořadí stavby a pauzu, kterou spustil. Pokud má plán nepotvrzené změny, stiskněte nejprve "{1001,7919}" nebo "{1001,7918}".</t>
+      <t id="115">Nelze rozbalit, dokud se mění pořadí stavby. Nejprve stiskněte "{1972092455,103}".</t>
+      <t id="116">Nelze, dokud je panel "{1972092448,100}" rozbalený nebo pracuje: sbalte ho, nebo počkejte, až jeho běh skončí.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Posouvání modulů: %s z %s</t>
+      <t id="1001">Pořadí stavby bylo změněno. Stiskněte "{1001,7919}", abyste ho zachovali.</t>
+      <t id="1002">Pořadí stavby nebylo změněno: %s. Plán zůstal beze změny.</t>
+      <t id="1003">Pořadí stavby nebylo změněno: %s. Plán se nepodařilo vrátit do původního stavu: zkontrolujte ho, nebo stiskněte "{1001,7918}".</t>
+      <t id="1004">Pořadí stavby zde nelze změnit: buď je Extra UI API starší než 1.07, nebo v této verzi hry nemá přístup k editoru stavby.</t>
+      <t id="1005">Pořadí stavby nebylo změněno, protože by se musely posunout pevné části plánu: %s.</t>
+      <t id="1006">Moduly, plány a výzbroj nelze měnit, dokud se mění pořadí stavby. Nejprve stiskněte "{1972092455,103}".</t>
+      <t id="1007">Nabídka Stavba stanice už neuchovává změny tohoto přeřazení: uchovává jen posledních 100, dvě za každý posunutý modul. Stiskněte "{1972092455,102}", abyste ho vrátili zpět nebo obnovili opětovným posunutím jeho modulů.</t>
+      <t id="1008">Nabídka Stavba stanice už neuchovává změny tohoto přeřazení: uchovává jen posledních 100, dvě za každý posunutý modul. Vrátit ho zpět opětovným posunutím jeho modulů? Počet modulů k posunutí: %s.</t>
+      <t id="1009">Nabídka Stavba stanice už neuchovává změny tohoto přeřazení: uchovává jen posledních 100, dvě za každý posunutý modul. Obnovit ho opětovným posunutím jeho modulů? Počet modulů k posunutí: %s.</t>
+      <t id="1010">editor stavby odmítl znovu umístit %s na místo, kde stojí</t>
+      <t id="1011">plán se změnil během posouvání modulů</t>
+      <t id="1012">stanice začala stavět jeden z modulů</t>
+      <t id="1013">plán po posunutí se liší od plánu před posunutím</t>
+      <t id="1014">editor stavby nebyl dostupný</t>
+      <t id="1020">Pořadí stavby je zpět takové, jaké bylo při stisknutí "{1972092455,102}", ale moduly posunuté mezitím se stále počítají jako změněné. Stiskněte "{1001,7919}" nebo "{1001,7918}".</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">Pořadí stavby</t>
+      <t id="90001">Zachovat mezery mezi vybranými moduly</t>
+      <t id="90002">Zapnuto: vybrané moduly se posouvají jako jedna skupina a zachovávají mezery mezi sebou; posun, který celá skupina nemůže provést, není k dispozici. Vypnuto: mezery se uzavřou, jakmile krajní modul dosáhne začátku nebo konce pořadí, a "{1972092455,100}" a "{1972092455,101}" sesunou moduly k sobě.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Ladění</t>

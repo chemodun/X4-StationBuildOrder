@@ -4,15 +4,52 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">Kolejność budowy stacji</t>
+      <t id="2">Zmieniaj kolejność modułów, które stacja ma jeszcze zbudować, bezpośrednio w menu budowy stacji. Moduły, pozycje, konfiguracje i surowce pozostają bez zmian.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Przesuń na początek</t>
+      <t id="101">Przesuń na koniec</t>
+      <t id="102">Zmień kolejność budowy</t>
+      <t id="103">Gotowe</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">Stacja buduje zaplanowane moduły w kolejności ich numerów w sekcji "{1001,7963}". Wybierz tam moduły i przesuń je, kilka naraz, przytrzymując Ctrl lub Shift: zmienia się tylko kolejność, każdy moduł zachowuje swoją pozycję, konfigurację i surowce. Liczba w nawiasach kwadratowych to numer modułu w chwili naciśnięcia "{1972092455,102}". Naciśnij "{1001,7919}", aby zachować nową kolejność.</t>
+      <t id="112">Numeruje moduły w sekcji "{1001,7963}" w kolejności, w jakiej stacja je buduje, gotowe do przesunięcia, i wstrzymuje grę do naciśnięcia "{1972092455,103}", aby żaden moduł nie został zbudowany podczas zmiany kolejności. Do tego czasu modułów, planów i konfiguracji nie można zmieniać w inny sposób.</t>
+      <t id="113">Stała część planu: zachowuje swoje miejsce w kolejności budowy. Żadnego modułu nie można przesunąć przed nią; moduły przed nią można przesunąć tylko na ostatnie miejsca.</t>
+      <t id="114">Kończy tryb zmiany kolejności budowy i pauzę, którą rozpoczął. Jeśli plan ma niepotwierdzone zmiany, najpierw naciśnij "{1001,7919}" lub "{1001,7918}".</t>
+      <t id="115">Nie można rozwinąć podczas zmiany kolejności budowy. Najpierw naciśnij "{1972092455,103}".</t>
+      <t id="116">Niedostępne, gdy panel "{1972092448,100}" jest rozwinięty lub pracuje: zwiń go albo poczekaj, aż zakończy działanie.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Przesuwanie modułów: %s z %s</t>
+      <t id="1001">Kolejność budowy została zmieniona. Naciśnij "{1001,7919}", aby ją zachować.</t>
+      <t id="1002">Kolejność budowy nie została zmieniona: %s. Plan pozostał bez zmian.</t>
+      <t id="1003">Kolejność budowy nie została zmieniona: %s. Nie udało się przywrócić planu do poprzedniego stanu: sprawdź go albo naciśnij "{1001,7918}".</t>
+      <t id="1004">Tutaj nie można zmienić kolejności budowy: albo Extra UI API jest starsze niż 1.07, albo w tej wersji gry nie ma dostępu do edytora budowy.</t>
+      <t id="1005">Kolejność budowy nie została zmieniona, ponieważ musiałyby się przesunąć stałe części planu: %s.</t>
+      <t id="1006">Modułów, planów i konfiguracji nie można zmieniać podczas zmiany kolejności budowy. Najpierw naciśnij "{1972092455,103}".</t>
+      <t id="1007">Menu budowy stacji nie przechowuje już zmian tego przestawienia: zachowuje tylko ostatnie 100, po dwie na każdy przesunięty moduł. Naciśnij "{1972092455,102}", aby je cofnąć lub ponowić przez ponowne przesunięcie jego modułów.</t>
+      <t id="1008">Menu budowy stacji nie przechowuje już zmian tego przestawienia: zachowuje tylko ostatnie 100, po dwie na każdy przesunięty moduł. Cofnąć je przez ponowne przesunięcie jego modułów? Liczba modułów do przesunięcia: %s.</t>
+      <t id="1009">Menu budowy stacji nie przechowuje już zmian tego przestawienia: zachowuje tylko ostatnie 100, po dwie na każdy przesunięty moduł. Ponowić je przez ponowne przesunięcie jego modułów? Liczba modułów do przesunięcia: %s.</t>
+      <t id="1010">edytor budowy odmówił ponownego umieszczenia %s w miejscu, w którym stoi</t>
+      <t id="1011">plan zmienił się podczas przesuwania modułów</t>
+      <t id="1012">stacja rozpoczęła budowę jednego z modułów</t>
+      <t id="1013">plan po przesunięciu różni się od planu sprzed przesunięcia</t>
+      <t id="1014">brak dostępu do edytora budowy</t>
+      <t id="1020">Kolejność budowy jest z powrotem taka jak w chwili naciśnięcia "{1972092455,102}", ale moduły przesunięte po drodze nadal liczą się jako zmienione. Naciśnij "{1001,7919}" lub "{1001,7918}".</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">Kolejność budowy</t>
+      <t id="90001">Zachowaj luki między wybranymi modułami</t>
+      <t id="90002">Włączone: wybrane moduły przesuwają się jako jedna grupa i zachowują luki między sobą; ruch, którego cała grupa nie może wykonać, jest niedostępny. Wyłączone: luki zamykają się, gdy skrajny moduł dotrze do początku lub końca kolejności, a "{1972092455,100}" i "{1972092455,101}" ustawiają moduły obok siebie.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debugowanie</t>
       <t id="90910">Poziom debugowania</t>
       <t id="90911">Brak</t>
       <t id="90912">Debugowanie</t>
-      <t id="90913">Ślad</t>
+      <t id="90913">Śledzenie</t>
     </page>
   </add>
 </diff>

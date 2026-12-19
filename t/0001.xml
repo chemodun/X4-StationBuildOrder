@@ -26,12 +26,12 @@
       <t id="1001">The build order is changed. Press "{1001,7919}" to keep it.</t>
       <t id="1002">The build order was not changed: %s. The plan is as it was.</t>
       <t id="1003">The build order was not changed: %s. The plan could not be put back as it was: check it, or press "{1001,7918}".</t>
-      <t id="1004">The build order cannot be changed here: it needs Extra UI API 1.07 or newer, reaching the build editor in this game version.</t>
+      <t id="1004">The build order cannot be changed here: either Extra UI API is older than 1.07, or it cannot reach the build editor in this game version.</t>
       <t id="1005">The build order was not changed, as fixed parts of the plan would have to move: %s.</t>
       <t id="1006">Modules, plans and loadouts cannot be changed while the build order is changed. Press "{1972092455,103}" first.</t>
       <t id="1007">The build menu no longer holds this reorder's changes: it keeps only its last 100, two for each moved module. Press "{1972092455,102}" to undo or redo it by moving its modules again.</t>
-      <t id="1008">The build menu no longer holds this reorder's changes: it keeps only its last 100, two for each moved module. Undo it by moving %s modules again?</t>
-      <t id="1009">The build menu no longer holds this reorder's changes: it keeps only its last 100, two for each moved module. Redo it by moving %s modules again?</t>
+      <t id="1008">The build menu no longer holds this reorder's changes: it keeps only its last 100, two for each moved module. Undo it by moving its modules again? Modules to move: %s.</t>
+      <t id="1009">The build menu no longer holds this reorder's changes: it keeps only its last 100, two for each moved module. Redo it by moving its modules again? Modules to move: %s.</t>
       <t id="1010">the build editor refused to place %s again where it stands</t>
       <t id="1011">the plan changed while the modules were moving</t>
       <t id="1012">the station started building one of the modules</t>

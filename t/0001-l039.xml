@@ -4,8 +4,45 @@
   <add sel="/language">
     <page id="1972092455" title="Station Build Order" descr="" voice="no">
       <!-- mod identity -->
-      <t id="1">Station Build Order</t>
-      <t id="2">Reorder the modules a station has yet to build, right in the build menu. Modules, positions, loadouts and resources stay as they are.</t>
+      <t id="1">Ordine di costruzione delle stazioni</t>
+      <t id="2">Riordina i moduli che una stazione deve ancora costruire, direttamente nel menu di costruzione. Moduli, posizioni, configurazioni e risorse restano come sono.</t>
+
+      <!-- Buttons (100-109) -->
+      <t id="100">Sposta all'inizio</t>
+      <t id="101">Sposta alla fine</t>
+      <t id="102">Cambia ordine di costruzione</t>
+      <t id="103">Completato</t>
+
+      <!-- Build order (110-119) -->
+      <t id="111">La stazione costruisce i moduli pianificati nell'ordine dei loro numeri in "{1001,7963}". Seleziona lì i moduli e spostali, più di uno con Ctrl o Shift: cambia solo l'ordine, ogni modulo mantiene la sua posizione, la sua configurazione e le sue risorse. Un numero tra parentesi quadre è il numero che il modulo aveva quando hai premuto "{1972092455,102}". Premi "{1001,7919}" per mantenere il nuovo ordine.</t>
+      <t id="112">Numera i moduli in "{1001,7963}" nell'ordine in cui la stazione li costruisce, pronti per essere spostati, e mette in pausa il gioco finché non premi "{1972092455,103}", così nessun modulo viene costruito mentre li riordini. Fino ad allora moduli, piani e configurazioni non possono essere modificati in altro modo.</t>
+      <t id="113">Una parte fissa del piano: mantiene la sua posizione nell'ordine di costruzione. Nessun modulo può essere spostato davanti a essa; i moduli che la precedono possono essere spostati solo agli ultimi posti.</t>
+      <t id="114">Termina la modalità ordine di costruzione e la pausa che ha avviato. Se il piano ha modifiche non confermate, premi prima "{1001,7919}" o "{1001,7918}".</t>
+      <t id="115">Non si può espandere mentre l'ordine di costruzione viene cambiato. Premi prima "{1972092455,103}".</t>
+      <t id="116">Non disponibile mentre il pannello "{1972092448,100}" è espanso o in funzione: comprimilo o attendi la fine della sua esecuzione.</t>
+
+      <!-- Messages (1000+) -->
+      <t id="1000">Spostamento dei moduli: %s di %s</t>
+      <t id="1001">L'ordine di costruzione è cambiato. Premi "{1001,7919}" per mantenerlo.</t>
+      <t id="1002">L'ordine di costruzione non è stato cambiato: %s. Il piano è rimasto com'era.</t>
+      <t id="1003">L'ordine di costruzione non è stato cambiato: %s. Non è stato possibile riportare il piano com'era: controllalo o premi "{1001,7918}".</t>
+      <t id="1004">L'ordine di costruzione non può essere cambiato qui: Extra UI API è precedente alla 1.07, oppure non riesce a raggiungere l'editor di costruzione in questa versione del gioco.</t>
+      <t id="1005">L'ordine di costruzione non è stato cambiato, perché si sarebbero dovute spostare parti fisse del piano: %s.</t>
+      <t id="1006">Moduli, piani e configurazioni non possono essere modificati mentre l'ordine di costruzione viene cambiato. Premi prima "{1972092455,103}".</t>
+      <t id="1007">Il menu di costruzione non conserva più le modifiche di questo riordino: tiene solo le ultime 100, due per ogni modulo spostato. Premi "{1972092455,102}" per annullarlo o ripeterlo spostando di nuovo i suoi moduli.</t>
+      <t id="1008">Il menu di costruzione non conserva più le modifiche di questo riordino: tiene solo le ultime 100, due per ogni modulo spostato. Annullarlo spostando di nuovo i suoi moduli? Moduli da spostare: %s.</t>
+      <t id="1009">Il menu di costruzione non conserva più le modifiche di questo riordino: tiene solo le ultime 100, due per ogni modulo spostato. Ripeterlo spostando di nuovo i suoi moduli? Moduli da spostare: %s.</t>
+      <t id="1010">l'editor di costruzione si è rifiutato di ricollocare %s dove si trova</t>
+      <t id="1011">il piano è cambiato mentre i moduli venivano spostati</t>
+      <t id="1012">la stazione ha iniziato a costruire uno dei moduli</t>
+      <t id="1013">il piano dopo lo spostamento è diverso dal piano precedente</t>
+      <t id="1014">non è stato possibile raggiungere l'editor di costruzione</t>
+      <t id="1020">L'ordine di costruzione è tornato com'era quando hai premuto "{1972092455,102}", ma i moduli spostati nel frattempo contano ancora come modificati. Premi "{1001,7919}" o "{1001,7918}".</t>
+
+      <!-- Section: Build order (90000) -->
+      <t id="90000">Ordine di costruzione</t>
+      <t id="90001">Mantieni gli intervalli tra i moduli selezionati</t>
+      <t id="90002">Attivato: i moduli selezionati si spostano come un unico insieme e mantengono gli intervalli tra loro; uno spostamento che l'intero insieme non può fare non è disponibile. Disattivato: gli intervalli si chiudono quando il modulo all'estremità raggiunge l'inizio o la fine dell'ordine, e "{1972092455,100}" e "{1972092455,101}" raggruppano i moduli.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debug</t>

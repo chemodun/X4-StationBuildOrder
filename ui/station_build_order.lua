@@ -21,6 +21,7 @@ ffi.cdef [[
   void RemoveItemFromConstructionMap2(UniverseID holomapid, size_t itemidx, bool removesequence);
   void SetConstructionMapCollisionDetection(UniverseID holomapid, bool value);
   void SetConstructionMapRenderTransformGizmo(UniverseID holomapid, bool value);
+  void ShowConstructionMap(UniverseID holomapid, UniverseID stationid, const char* constructionplanid, bool restore);
   void UndoConstructionMapChange(UniverseID holomapid);
 ]]
 
@@ -38,6 +39,12 @@ local ROT_TOLERANCE = 0.001
 local LOCKED_FUNCTIONS = { "buttonAddModule", "buttonCopyModule", "buttonEditLoadout", "buttonImport", "buttonRemoveModule",
   "buttonResetModuleRotation", "dropdownDefaultLoadout", "dropdownLoad" }
 local LOCKED_CONTEXTS = { module = true, slot = true, equipment = true, importCP = true }
+
+-- vanilla's title bar Undo and Redo buttons, the same in 8.00, 9.00 and UIX
+local TITLE_BUTTONS = {
+  [true] = { col = 7, icon = "menu_undo", text = 7903, action = 278 },
+  [false] = { col = 8, icon = "menu_redo", text = 7904, action = 279 },
+}
 
 ---@class StationBuildOrder
 ---@field menu table|nil
@@ -66,8 +73,16 @@ local sbo = {
   focus = nil,
   -- the last run's outcome: { container, text, color }
   message = nil,
-  -- the build menu's undo and redo of whole runs: { holomap, undo = { group }, redo = { group }, junk = print }
+  -- the build menu's undo and redo of whole runs: { holomap, undo = { group }, redo = { group }, junk = print };
+  -- group: { before = side, after = side, picks = { place key = true }, link = { steps, undo } or nil }, link: the
+  -- editor's own steps that cross it (its undo when undo is true)
   history = nil,
+  -- an Undo or Redo by moving again, waiting for Yes or No: { container, undo, group, print, moves }
+  offer = nil,
+  -- [true] Undo, [false] Redo has a reorder to cross at this plan
+  canCross = {},
+  -- vanilla's Undo and Redo cells as shown: { table, [true] = { engine, shown }, [false] = ... }
+  titleButtons = nil,
 }
 
 -- *** logging ***
@@ -233,15 +248,44 @@ local function placeKey(macro, pose)
   return string.format("%s|%.0f|%.0f|%.0f", macro, pose.x, pose.y, pose.z)
 end
 
--- The plan as one string, entries with their places in plan order; nil when the editor does not answer.
-local function planPrint(menu)
-  local prints = {}
+-- The plan as a side of a reorder: print, one string equal for plans that build in the same order (built entries
+-- apart: a move puts a module behind them); order, the unbuilt modules' place keys in plan order. Nil when the editor
+-- does not answer.
+local function planSide(menu)
+  local built, order = {}, {}
   for i, e in ipairs(readPlan(menu)) do
     local pose = ExtraUI.GetConstructionMapEntryPose(menu.holomap, i - 1)
     if not pose then return nil end
-    prints[i] = e.component .. "|" .. placeKey(e.macro, pose)
+    local place = placeKey(e.macro, pose)
+    if e.built then built[#built + 1] = e.component .. "|" .. place else order[#order + 1] = place end
   end
-  return table.concat(prints, "\n")
+  return { print = table.concat(built, "\n") .. "\n#\n" .. table.concat(order, "\n"), order = order }
+end
+
+-- After a plan change: links the editor's stacks no longer back go; a plan on neither side of the reorders next to it
+-- was changed otherwise, which ends Redo as any edit does.
+local function syncHistory(menu)
+  if sbo.run then return end
+  sbo.canCross = {}
+  local h = sbo.history
+  if not (h and h.holomap == menu.holomap and menu.holomap and menu.holomap ~= 0) then return end
+  local canUndo, canRedo = C.CanUndoConstructionMapChange(menu.holomap), C.CanRedoConstructionMapChange(menu.holomap)
+  if not canRedo then h.junk = nil end
+  for _, list in ipairs({ h.undo, h.redo }) do
+    for _, g in ipairs(list) do
+      if g.link then
+        local backed = canRedo
+        if g.link.undo then backed = canUndo end
+        if not backed then g.link = nil end
+      end
+    end
+  end
+  local u, r = h.undo[#h.undo], h.redo[#h.redo]
+  local now = (u or r) and editor(menu) and planSide(menu)
+  if not now then return end
+  local onUndo, onRedo = u ~= nil and u.after.print == now.print, r ~= nil and r.before.print == now.print
+  if not (onUndo or onRedo) then h.redo = {} end
+  sbo.canCross[true], sbo.canCross[false] = onUndo, onRedo
 end
 
 local function redisplay(refresh)
@@ -250,17 +294,24 @@ local function redisplay(refresh)
   menu.selectedRows.modules = Helper.currentTableRow[menu.moduletable]
   menu.selectedCols.modules = Helper.currentTableCol[menu.moduletable]
   menu.storePlanTableState()
-  if refresh then menu.refreshPlan() end
+  -- the refresh syncs the history on its own
+  if refresh then menu.refreshPlan() else syncHistory(menu) end
   menu.displayMenu()
 end
 
--- Selects the plan positions in picked (position -> macro) at the next display: the cursor goes to the first, and
--- vanilla selects the module under the cursor in the build view when none is.
-local function selectPicked(menu, picked)
-  local first
-  for p in pairs(picked) do first = math.min(first or p, p) end
+-- Selects the modules at the places in picks (place key -> true) at the next display: the cursor goes to the first,
+-- and vanilla selects the module under the cursor in the build view when none is.
+local function selectPicked(menu, picks)
+  local plan, picked, first = readPlan(menu), {}, nil
+  for i, e in ipairs(plan) do
+    local pose = ExtraUI.GetConstructionMapEntryPose(menu.holomap, i - 1)
+    if pose and picks[placeKey(e.macro, pose)] then
+      picked[i] = e.macro
+      first = first or i
+    end
+  end
   -- movable is counted again when the rows are shown
-  sbo.selection = { container = menu.container, count = #menu.constructionplan, picked = picked, movable = 0 }
+  sbo.selection = { container = menu.container, count = #plan, picked = picked, movable = 0 }
   sbo.focus = first
   menu.selectedModule = nil
   C.ClearBuildMapSelection(menu.holomap)
@@ -308,61 +359,6 @@ local function setMessage(menu, id, color, reason, name)
     msg = string.format(msg, name)
   end
   sbo.message = { container = menu.container, id = id, text = msg, color = color }
-end
-
--- The editor keeps only its last 100 steps: its own undo would take such a run back in part, leaving a module out.
-local function refuseOldUndo(menu, group)
-  sbo.Debug("undo refused: the build editor no longer holds the %d steps of that reorder", group.steps)
-  setMessage(menu, 1007, Color["text_warning"])
-  redisplay(false)
-  return true
-end
-
--- The build menu's Undo and Redo: a run goes back or comes again as a whole, and the steps a stopped run took back
--- are not redone. True when handled here.
-function sbo.UndoRedo(undo)
-  local menu = sbo.menu
-  if sbo.run then return true end
-  local h = sbo.history
-  if not (h and h.holomap == menu.holomap and editor(menu)) then return false end
-  local now = planPrint(menu)
-  local from, to, group
-  if undo then
-    group = h.undo[#h.undo]
-    if not (group and group.after == now) then return false end
-    if group.tooOld then return refuseOldUndo(menu, group) end
-    from, to = h.undo, h.redo
-  else
-    if h.junk and h.junk == now then
-      sbo.Debug("redo skipped: it would repeat a step of a stopped run")
-      return true
-    end
-    group = h.redo[#h.redo]
-    if not (group and group.before == now) then return false end
-    from, to = h.redo, h.undo
-  end
-  local wanted = undo and group.before or group.after
-  local stepped = stepAll(menu.holomap, group.steps, undo)
-  if not stepped and undo then
-    -- older runs are further down still
-    group.tooOld = true
-    h.undo = { group }
-    return refuseOldUndo(menu, group)
-  end
-  if not stepped or planPrint(menu) ~= wanted then
-    if planPrint(menu) ~= now then stepAll(menu.holomap, group.steps, not undo) end
-    sbo.Error("%s of a reorder did not reach the plan it should, %d steps: the menu's own %s takes over", undo and "undo" or "redo", group.steps, undo and "undo" or "redo")
-    h.undo, h.redo, h.junk = {}, {}, nil
-    return false
-  end
-  table.remove(from)
-  to[#to + 1] = group
-  -- PreparePass drops it when nothing is left to confirm
-  setMessage(menu, 1001, Color["text_positive"])
-  sbo.Debug("%s of a reorder: %d steps", undo and "undo" or "redo", group.steps)
-  if sbo.mode then selectPicked(menu, undo and group.pickedBefore or group.pickedAfter) end
-  redisplay(true)
-  return true
 end
 
 -- *** order ***
@@ -517,6 +513,12 @@ local function canStart()
   return sbo.mode ~= nil and sbo.shown ~= nil and sbo.run == nil and sbo.selection.movable > 0 and not menu.loadoutMode and not floating(menu)
 end
 
+-- An Undo or Redo by moving again can start: as a reorder, without a selection.
+local function canMoveAgain()
+  local menu = sbo.menu
+  return sbo.mode ~= nil and sbo.run == nil and not menu.loadoutMode and not floating(menu) and editor(menu) ~= nil
+end
+
 -- With gaps kept the selection moves as one set: not toward an end one of its movable rows already stands at.
 local function canShift(how)
   if not sbo.keepGaps then return true end
@@ -530,12 +532,15 @@ function sbo.EnterMode()
   local menu = sbo.menu
   if sbo.mode or menu.loadoutMode or architectBusy() or not editor(menu) then return end
   -- a row whose number differs from this one shows it too, until Done
+  menu.refreshPlan()
   local numbers = {}
   for i, r in ipairs(orderRows(menu)) do
     local place = rowPlace(menu, r)
     if place then numbers[place] = i end
   end
-  sbo.mode = { container = menu.container, numbers = numbers }
+  -- confirmed: the confirmed plan's unbuilt order, known while nothing is unconfirmed
+  local side = not menu.haschanges and planSide(menu) or nil
+  sbo.mode = { container = menu.container, numbers = numbers, confirmed = side and side.order or nil }
   if not C.IsGamePaused() then
     Pause()
     sbo.mode.paused = true
@@ -548,11 +553,30 @@ function sbo.EnterMode()
   redisplay(false)
 end
 
+-- The unbuilt order is the confirmed plan's again. In the mode only the order changes, so the plan is the confirmed one,
+-- yet vanilla's compare counts moved modules as changed: it is loaded again as Cancel does. Its reorders stay, to undo
+-- and redo by moving again.
+local function settle(menu)
+  local confirmed = sbo.mode and sbo.mode.confirmed
+  if not confirmed or sbo.run then return end
+  menu.refreshPlan()
+  if not menu.haschanges then return end
+  local side = planSide(menu)
+  if not (side and #side.order == #confirmed) then return end
+  for i, place in ipairs(confirmed) do
+    if side.order[i] ~= place then return end
+  end
+  C.ShowConstructionMap(menu.holomap, menu.container, "", false)
+  menu.applySettings()
+  menu.refreshPlan()
+  sbo.Debug("the order is the confirmed one again: plan loaded as confirmed, %s", menu.haschanges and "still changed" or "no changes left")
+end
+
 -- No redisplay: also called from the menu's cleanup.
 local function leaveMode()
   local mode = sbo.mode
   if not mode then return end
-  sbo.mode, sbo.shown = nil, nil
+  sbo.mode, sbo.shown, sbo.offer = nil, nil, nil
   sbo.selection, sbo.message = noSelection(), nil
   if mode.paused then Unpause() end
   -- vanilla's own rule: no picking while the mouse is over a table
@@ -599,7 +623,8 @@ function sbo.PreparePass(pass)
   local menu = sbo.menu
   if sbo.mode and sbo.mode.container ~= menu.container then leaveMode() end
   -- "press Confirm to keep it" is past once the changes are confirmed or cancelled
-  if sbo.message and sbo.message.id == 1001 and not menu.haschanges then sbo.message = nil end
+  local pending = sbo.message ~= nil and sbo.message.container == menu.container and (sbo.message.id == 1001 or sbo.message.id == 1020)
+  if pending and not menu.haschanges then sbo.message, pending = nil, false end
   local rows = orderRows(menu)
   for _, r in ipairs(rows) do
     if r.movable then
@@ -613,6 +638,18 @@ function sbo.PreparePass(pass)
   for _, r in ipairs(rows) do
     r.place = rowPlace(menu, r)
     pass.byPos[r.pos] = r
+  end
+  -- every row back at its number from the mode entry: the engine still counts the moved modules as changed
+  if pending then
+    local numbers, count, back = sbo.mode.numbers, 0, true
+    for _ in pairs(numbers) do count = count + 1 end
+    if count ~= #rows then back = false end
+    for i, r in ipairs(rows) do
+      if not back then break end
+      back = r.place ~= nil and numbers[r.place] == i
+    end
+    local id = back and 1020 or 1001
+    if sbo.message.id ~= id then setMessage(menu, id, Color["text_positive"]) end
   end
 end
 
@@ -678,6 +715,9 @@ function sbo.AddButtonRows(stable, pass)
     if not reachable then
       row = stable:addRow(false, {})
       row[1]:setColSpan(6):createText(pageText(1004), { wordwrap = true, color = Color["text_error"] })
+    elseif sbo.message and sbo.message.container == menu.container then
+      row = stable:addRow(false, {})
+      row[1]:setColSpan(6):createText(sbo.message.text, { wordwrap = true, color = sbo.message.color })
     end
     return
   end
@@ -708,6 +748,15 @@ function sbo.AddButtonRows(stable, pass)
   elseif not reachable then
     row = stable:addRow(false, {})
     row[1]:setColSpan(6):createText(pageText(1004), { wordwrap = true, color = Color["text_error"] })
+  elseif sbo.offer and sbo.offer.container == menu.container then
+    local offer = sbo.offer
+    row = stable:addRow(false, {})
+    row[1]:setColSpan(6):createText(string.format(pageText(offer.undo and 1008 or 1009), offer.moves), { wordwrap = true, color = Color["text_warning"] })
+    row = stable:addRow(true, {})
+    row[1]:setColSpan(3):createButton({ active = function() return canMoveAgain() end }):setText(ReadText(1001, 2617), { halign = "center" })
+    row[1].handlers.onClick = function() return sbo.Cross() end
+    row[4]:setColSpan(3):createButton({}):setText(ReadText(1001, 2618), { halign = "center" })
+    row[4].handlers.onClick = function() return sbo.DropOffer() end
   elseif sbo.message and sbo.message.container == menu.container then
     row = stable:addRow(false, {})
     row[1]:setColSpan(6):createText(sbo.message.text, { wordwrap = true, color = sbo.message.color })
@@ -716,11 +765,71 @@ end
 
 -- *** run ***
 
+-- The positions in moves whose entries are fixed parts of the plan, as their macros.
+local function fixedIn(menu, moves)
+  local fixed = {}
+  for _, p in ipairs(moves) do
+    local e = menu.constructionplan[p]
+    if e.isfixed then fixed[#fixed + 1] = e.macro end
+  end
+  return fixed
+end
+
+-- Starts the moves from order (the unbuilt plan positions now) to wanted. picks: the place keys selected after the
+-- run; cross: { group, undo } when the run takes a reorder back or brings it again.
+local function launch(menu, snap, how, order, wanted, picks, cross)
+  local moves = movesFor(order, wanted)
+  local fixed = fixedIn(menu, moves)
+  if #fixed > 0 then
+    sbo.Debug("%s refused, fixed modules would have to move: %s", how, table.concat(fixed, ", "))
+    setMessage(menu, 1005, Color["text_warning"], nil, moduleNames(fixed))
+    return redisplay(false)
+  end
+  local before = planSide(menu)
+  if not before then
+    setMessage(menu, 1002, Color["text_error"], 1014)
+    return redisplay(false)
+  end
+  if cross then
+    -- the moves go on top of the editor's undo and empty its redo: no other reorder can be crossed by its steps
+    for _, list in ipairs({ sbo.history.undo, sbo.history.redo }) do
+      for _, g in ipairs(list) do g.link = nil end
+    end
+  end
+  local run = {
+    how = how,
+    container = menu.container,
+    holomap = menu.holomap,
+    snap = snap,
+    before = before,
+    -- the records in the order the plan should have now
+    cur = {},
+    moves = {},
+    picks = picks,
+    cross = cross,
+    next = 1,
+    phase = "copy",
+    -- plan changes kept, removals and drops; changed: any change made
+    steps = 0,
+    changed = false,
+    count = #snap.recs,
+  }
+  for i, r in ipairs(snap.recs) do run.cur[i] = r end
+  for i, p in ipairs(moves) do run.moves[i] = snap.recs[p] end
+  sbo.Debug("%s at %s: %s%d of %d unbuilt modules to move to the end of the plan (%d entries)", how,
+    tostring(GetComponentData(ConvertStringTo64Bit(tostring(menu.container)), "idcode")),
+    cross and "" or string.format("%d selected to move, ", sbo.selection.movable), #run.moves, #order, run.count)
+  sbo.message, sbo.offer = nil, nil
+  sbo.run = run
+  redisplay(false)
+end
+
 function sbo.Start(how)
   local menu = sbo.menu
   if not canStart() then return end
   sbo.ReadConfig()
   if not editor(menu) then return end
+  sbo.offer = nil
   local snap = snapshot(menu)
   if not snap then
     setMessage(menu, 1002, Color["text_error"], 1014)
@@ -740,50 +849,9 @@ function sbo.Start(how)
     redisplay(false)
     return
   end
-  local moves = movesFor(now, wanted)
-  local blocked = {}
-  for _, p in ipairs(moves) do
-    if menu.constructionplan[p].isfixed then blocked[#blocked + 1] = snap.recs[p].macro end
-  end
-  if #blocked > 0 then
-    sbo.Debug("%s refused, fixed modules would have to move: %s", how, table.concat(blocked, ", "))
-    setMessage(menu, 1005, Color["text_warning"], nil, moduleNames(blocked))
-    redisplay(false)
-    return
-  end
-  local before = planPrint(menu)
-  if not before then
-    setMessage(menu, 1002, Color["text_error"], 1014)
-    redisplay(false)
-    return
-  end
-  local run = {
-    how = how,
-    container = menu.container,
-    holomap = menu.holomap,
-    snap = snap,
-    before = before,
-    -- the records in the order the plan should have now
-    cur = {},
-    moves = {},
-    -- the selected records, selected again at their new places
-    picked = {},
-    pickedBefore = sbo.selection.picked,
-    next = 1,
-    phase = "copy",
-    -- plan changes kept, removals and drops; changed: any change made
-    steps = 0,
-    changed = false,
-    count = #snap.recs,
-  }
-  for i, r in ipairs(snap.recs) do run.cur[i] = r end
-  for i, p in ipairs(moves) do run.moves[i] = snap.recs[p] end
-  for p in pairs(sbo.selection.picked) do run.picked[snap.recs[p]] = true end
-  sbo.Debug("%s at %s: %d selected to move, %d of %d unbuilt modules to move to the end of the plan (%d entries)", how,
-    tostring(GetComponentData(ConvertStringTo64Bit(tostring(menu.container)), "idcode")), sbo.selection.movable, #run.moves, #now, run.count)
-  sbo.message = nil
-  sbo.run = run
-  redisplay(false)
+  local places = {}
+  for p in pairs(sbo.selection.picked) do places[placeKey(snap.recs[p].macro, snap.recs[p].pose)] = true end
+  launch(menu, snap, how, now, wanted, places)
 end
 
 local function fail(run, reason)
@@ -800,8 +868,14 @@ local function fail(run, reason)
   if not restored then
     h.undo, h.redo, h.junk = {}, {}, nil
   elseif run.changed then
-    -- the editor's redo now holds the steps taken back
-    h.redo, h.junk = {}, planPrint(menu)
+    -- the editor's redo now holds the steps taken back: no reorder is crossed by its redo, nor that redo repeated
+    for _, list in ipairs({ h.undo, h.redo }) do
+      for _, g in ipairs(list) do
+        if g.link and not g.link.undo then g.link = nil end
+      end
+    end
+    local side = planSide(menu)
+    h.junk = side and side.print
   end
   local name
   if reason == "placed" then name = GetMacroData(run.moves[run.next].macro, "name") end
@@ -819,16 +893,32 @@ local function finish(run)
     return fail(run, "differs")
   end
   sbo.run = nil
-  local picked = {}
-  for i, r in ipairs(run.cur) do
-    if run.picked[r] then picked[i] = r.macro end
-  end
   local h = history(menu)
-  h.undo[#h.undo + 1] = { steps = run.steps, before = run.before, after = planPrint(menu), pickedBefore = run.pickedBefore, pickedAfter = picked }
-  h.redo, h.junk = {}, nil
+  local after = planSide(menu)
+  local cross = run.cross
+  if cross then
+    local from, to = h.redo, h.undo
+    if cross.undo then from, to = h.undo, h.redo end
+    local target = cross.undo and cross.group.before or cross.group.after
+    if from[#from] == cross.group and after and after.print == target.print then
+      table.remove(from)
+      to[#to + 1] = cross.group
+      -- back across: the editor's undo of these moves
+      cross.group.link = { steps = run.steps, undo = true }
+    else
+      sbo.Error("%s by moving again did not reach the plan it should", run.how)
+      h.undo, h.redo, h.junk = {}, {}, nil
+    end
+  elseif after then
+    h.undo[#h.undo + 1] = { before = run.before, after = after, picks = run.picks, link = { steps = run.steps, undo = true } }
+    h.redo, h.junk = {}, nil
+  else
+    h.undo, h.redo, h.junk = {}, {}, nil
+  end
   sbo.Debug("%s done: %d modules moved, macros, poses, loadouts and wares unchanged", run.how, #run.moves)
   setMessage(menu, 1001, Color["text_positive"])
-  selectPicked(menu, picked)
+  settle(menu)
+  selectPicked(menu, run.picks)
   redisplay(false)
 end
 
@@ -890,6 +980,182 @@ function sbo.Tick()
   run.phase = "copy"
   if run.next > #run.moves then return finish(run) end
   copyNext(run, menu)
+end
+
+-- *** undo and redo ***
+
+-- The unbuilt plan positions now and in the order of side; nil when the plan does not hold the side's modules.
+local function crossOrder(menu, side)
+  local order, posOf = {}, {}
+  for _, r in ipairs(orderRows(menu)) do
+    local place = rowPlace(menu, r)
+    if not place then return nil end
+    order[#order + 1] = r.pos
+    posOf[place] = r.pos
+  end
+  if #side.order ~= #order then return nil end
+  local wanted = {}
+  for i, place in ipairs(side.order) do
+    wanted[i] = posOf[place]
+    if not wanted[i] then return nil end
+  end
+  return order, wanted
+end
+
+-- The reorder is on its other side now: Undo and Redo go on from there, its modules selected again.
+local function crossed(menu, h, group, undo)
+  local from, to = h.redo, h.undo
+  if undo then from, to = h.undo, h.redo end
+  table.remove(from)
+  to[#to + 1] = group
+  -- PreparePass drops it when nothing is left to confirm
+  setMessage(menu, 1001, Color["text_positive"])
+  settle(menu)
+  if sbo.mode then selectPicked(menu, group.picks) end
+  redisplay(true)
+  return true
+end
+
+-- Nothing of a reorder to cross here. In the mode the plan takes no other change; elsewhere the menu's own Undo and
+-- Redo go on, unless the editor's next step is one of a reorder's. True when handled here.
+local function passOn(h, now, undo)
+  local what = undo and "undo" or "redo"
+  if sbo.mode then
+    sbo.Debug("%s refused: in the build order mode only reorders are undone and redone", what)
+    return true
+  end
+  if not (h and now) then return false end
+  if not undo and h.junk == now.print then
+    sbo.Debug("redo skipped: it would repeat a step of a stopped run")
+    return true
+  end
+  local u, r = h.undo[#h.undo], h.redo[#h.redo]
+  if (u and u.link and u.link.undo == undo and u.after.print == now.print) or (r and r.link and r.link.undo == undo and r.before.print == now.print) then
+    sbo.Debug("%s refused: the build editor's next step belongs to a reorder", what)
+    return true
+  end
+  return false
+end
+
+-- The build menu's Undo and Redo: a reorder goes back or comes again as a whole, by the editor's own steps while it
+-- holds them (its last 100), else by moving its modules again, asked first and only in the mode. True when handled here.
+function sbo.UndoRedo(undo)
+  local menu = sbo.menu
+  if sbo.run then return true end
+  sbo.offer = nil
+  local h = sbo.history
+  if not (h and h.holomap == menu.holomap and editor(menu)) then return passOn(nil, nil, undo) end
+  local now = planSide(menu)
+  local group = h.redo[#h.redo]
+  if undo then group = h.undo[#h.undo] end
+  local from = group and (undo and group.after or group.before)
+  if not (now and from and from.print == now.print) then return passOn(h, now, undo) end
+  local what = undo and "undo" or "redo"
+  local to = undo and group.before or group.after
+  local link = group.link
+  if link then
+    local stepped = stepAll(menu.holomap, link.steps, link.undo)
+    local side = stepped and planSide(menu)
+    if side and side.print == to.print then
+      sbo.Debug("%s of a reorder: %d steps", what, link.steps)
+      link.undo = not link.undo
+      return crossed(menu, h, group, undo)
+    end
+    if stepped then stepAll(menu.holomap, link.steps, not link.undo) end
+    group.link = nil
+    local back = planSide(menu)
+    if not (back and back.print == now.print) then
+      sbo.Error("%s of a reorder did not reach the plan it should, nor went back, %d steps: the menu's own %s takes over", what, link.steps, what)
+      sbo.history = nil
+      return false
+    end
+    sbo.Debug("%s by the build editor's steps: it no longer holds the %d steps of that reorder", what, link.steps)
+  end
+  if not sbo.mode then
+    setMessage(menu, 1007, Color["text_warning"])
+    redisplay(false)
+    return true
+  end
+  menu.refreshPlan()
+  local order, wanted = crossOrder(menu, to)
+  if not order then
+    sbo.Error("%s by moving again: the plan does not hold the modules of that reorder", what)
+    sbo.history = nil
+    redisplay(false)
+    return true
+  end
+  local moves = movesFor(order, wanted)
+  if #moves == 0 then return crossed(menu, h, group, undo) end
+  local fixed = fixedIn(menu, moves)
+  if #fixed > 0 then
+    sbo.Debug("%s refused, fixed modules would have to move: %s", what, table.concat(fixed, ", "))
+    setMessage(menu, 1005, Color["text_warning"], nil, moduleNames(fixed))
+    redisplay(false)
+    return true
+  end
+  sbo.offer = { container = menu.container, undo = undo, group = group, print = now.print, moves = #moves }
+  sbo.message = nil
+  sbo.Debug("%s by moving again offered: %d moves", what, #moves)
+  redisplay(false)
+  return true
+end
+
+-- Yes on the offer: the reorder goes back or comes again by moving its modules.
+function sbo.Cross()
+  local menu, offer, h = sbo.menu, sbo.offer, sbo.history
+  sbo.offer = nil
+  if not (offer and offer.container == menu.container and canMoveAgain() and h and h.holomap == menu.holomap) then return redisplay(false) end
+  local group = h.redo[#h.redo]
+  if offer.undo then group = h.undo[#h.undo] end
+  local now = planSide(menu)
+  if group ~= offer.group or not (now and now.print == offer.print) then
+    sbo.Debug("moving again not started: the plan or its reorders changed since the offer")
+    return redisplay(false)
+  end
+  local snap = snapshot(menu)
+  if not snap then
+    setMessage(menu, 1002, Color["text_error"], 1014)
+    return redisplay(false)
+  end
+  local order, wanted = crossOrder(menu, offer.undo and group.before or group.after)
+  if not order then
+    sbo.Error("%s by moving again: the plan does not hold the modules of that reorder", offer.undo and "undo" or "redo")
+    sbo.history = nil
+    return redisplay(false)
+  end
+  launch(menu, snap, offer.undo and "undo" or "redo", order, wanted, group.picks, { group = group, undo = offer.undo })
+end
+
+function sbo.DropOffer()
+  sbo.offer = nil
+  redisplay(false)
+end
+
+-- Vanilla's Undo and Redo buttons follow the editor's stacks; a reorder to cross makes them active too, and in the
+-- mode only that does. Vanilla rewrites a cell when the editor's state changes; a display makes new cells.
+local function syncTitleButtons(menu)
+  if sbo.run or menu.loadoutMode or not menu.titlebartable or not menu.titleData then return end
+  local t = sbo.titleButtons
+  if not (t and t.table == menu.titlebartable) then
+    t = { table = menu.titlebartable }
+    sbo.titleButtons = t
+  end
+  for undo, b in pairs(TITLE_BUTTONS) do
+    local engine = menu.canredo == true
+    if undo then engine = menu.canundo == true end
+    local s = t[undo]
+    if not (s and s.engine == engine) then
+      s = { engine = engine, shown = engine }
+      t[undo] = s
+    end
+    local want = sbo.canCross[undo] == true or (engine and not sbo.mode)
+    if want ~= s.shown then
+      local desc = Helper.createButton(nil, Helper.createButtonIcon(b.icon, nil, 255, 255, 255, 100, nil, nil, 0, 0), true, want, 0, 0, 0, menu.titleData.height, nil, nil, nil,
+        ReadText(1026, b.text) .. Helper.formatOptionalShortcut(" (%s)", "action", b.action))
+      Helper.setCellContent(menu, menu.titlebartable, desc, 1, b.col, nil, "button", nil, function() return menu.undoHelper(undo) end)
+      s.shown = want
+    end
+  end
 end
 
 -- *** build menu hooks ***
@@ -995,6 +1261,13 @@ local function hookMenu()
         end
       end
     end
+    if not sbo.titleButtonsFailed then
+      local ok, err = pcall(syncTitleButtons, menu)
+      if not ok then
+        sbo.titleButtonsFailed = true
+        sbo.Error("Undo and Redo buttons not kept: %s", tostring(err))
+      end
+    end
   end
 
   local applySettings = menu.applySettings
@@ -1029,14 +1302,28 @@ local function hookMenu()
     return undoHelper(undo, ...)
   end
 
-  -- any other plan change empties the editor's redo, and Confirm its undo too: the runs recorded there go with them
   local refreshPlan = menu.refreshPlan
   menu.refreshPlan = function(...)
     refreshPlan(...)
-    local h = sbo.history
-    if h and h.holomap == menu.holomap and menu.holomap and menu.holomap ~= 0 then
-      if not C.CanRedoConstructionMapChange(menu.holomap) then h.redo, h.junk = {}, nil end
-      if not C.CanUndoConstructionMapChange(menu.holomap) then h.undo = {} end
+    local ok, err = pcall(syncHistory, menu)
+    if not ok then sbo.Error("undo history failed: %s", tostring(err)) end
+  end
+
+  -- Confirm ends Undo and Redo, as it does the editor's; Cancel puts the plan back as last confirmed. Either way the
+  -- plan is the confirmed one afterwards.
+  for _, name in ipairs({ "buttonConfirm", "buttonCancelConfirm" }) do
+    local fn = menu[name]
+    if type(fn) == "function" then
+      menu[name] = function(...)
+        sbo.history, sbo.offer, sbo.canCross = nil, nil, {}
+        fn(...)
+        if sbo.mode then
+          local side = editor(menu) and planSide(menu)
+          sbo.mode.confirmed = side and side.order or nil
+        end
+      end
+    else
+      sbo.Error("menu function %s not found, Undo and Redo of reorders do not end with it", name)
     end
   end
 
@@ -1046,6 +1333,7 @@ local function hookMenu()
     local ok, err = pcall(leaveMode)
     if not ok then sbo.Error("leaving the build order mode failed: %s", tostring(err)) end
     sbo.mode, sbo.run, sbo.message, sbo.history, sbo.shown, sbo.focus = nil, nil, nil, nil, nil, nil
+    sbo.offer, sbo.canCross, sbo.titleButtons = nil, {}, nil
     sbo.selection = noSelection()
     return cleanup(...)
   end

@@ -59,7 +59,7 @@
           </actions>
         </cue>
 
-        <cue name="Options_Menu" instantiate="true" version="1">
+        <cue name="Options_Menu" instantiate="true" version="2">
           <conditions>
             <event_cue_signalled />
           </conditions>

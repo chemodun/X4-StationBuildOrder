@@ -57,13 +57,47 @@ Or you can do it via the Nexus Mods - [Station Build Order](https://www.nexusmod
 
 Open the build menu of a station (**Station Configuration**). When the station has modules yet to build, the **Change build order** button sits under the module list in the plan panel on the right.
 
+![The Change build order button under the Planned and Changed Modules list](docs/images/build_menu_button.png)
+![The plan panel close up: the Change build order button](docs/images/panel_build_menu_button.png)
+
 1. Press **Change build order**: the game pauses, and the **Planned and Changed Modules** list numbers the modules the station has yet to build, in the order it builds them. The move buttons and **Done** take the button's place.
+
+![The build order mode: the modules yet to build are numbered in build order, the pier under construction has no number](docs/images/reorder_mode.png)
+![The plan panel close up: the numbered list, the move buttons and Done](docs/images/panel_reorder_mode.png)
+
 2. Select the modules to move: a click selects one, **Ctrl**+click adds or removes one, **Shift**+click selects a range.
+
+![Two Claytronics Productions selected, at 55 and 58](docs/images/reorder_selected.png)
+![The plan panel close up: the two selected modules](docs/images/panel_reorder_selected.png)
+
 3. Press **Move up** or **Move down** to move them one place, or **Move to first** or **Move to last** to move them to the top or to the bottom of the order. Modules selected at 5, 7 and 10 of 20 go to 1, 3 and 6 with **Move to first**; with **Keep gaps between selected modules** off they go to 1, 2 and 3.
+
+![After Move to last: the two modules at 85 and 88 with the gap between them kept, each changed number with its old one in brackets](docs/images/reorder_moved.png)
+![The plan panel close up: 85. [55] and 88. [58]](docs/images/panel_reorder_moved.png)
+
 4. Press **Confirm module changes** to keep the new order, or **Cancel module changes** to drop it.
+
+![The new order confirmed: Done is active, the old numbers stay until Done](docs/images/reorder_confirmed.png)
+![The plan panel close up: Done active after Confirm module changes](docs/images/panel_reorder_confirmed.png)
+
 5. Press **Done**: the numbers go and the game runs again. A game that was paused before stays paused. **Done** stays inactive while the plan has changes to confirm or cancel.
 
-The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view, which can be turned and zoomed but takes no edits until **Done**. After a move the selection follows the moved modules, and a module whose number changed shows the one it had when **Change build order** was pressed in square brackets, as in **4. [9]**, until **Done**. Closing the build menu also ends the reordering and lets the game run again.
+![After Done: the list in the new build order](docs/images/reorder_done.png)
+![The plan panel close up: the list after Done](docs/images/panel_reorder_done.png)
+
+The station builds the numbered modules from 1 on. Selecting a row still selects its module in the build view, which can be turned and zoomed but takes no edits until **Done**. After a move the selection follows the moved modules, and a module whose number changed shows the one it had when **Change build order** was pressed in square brackets, as in **85. [55]**, until **Done**. Closing the build menu also ends the reordering and lets the game run again.
+
+![A right-click on a row in the build order mode: no context menu, the line under the buttons says why](docs/images/reorder_edit_refused.png)
+![The plan panel close up: the line under the buttons](docs/images/panel_reorder_edit_refused.png)
+
+The build menu's **Undo** takes a whole move back in one press and **Redo** brings it again, until **Confirm module changes**.
+
+![Undo: both modules back at 55 and 58, still selected](docs/images/reorder_undo.png)
+![The plan panel close up: both modules back at 55 and 58](docs/images/panel_reorder_undo.png)
+
+A new order needs the same wares as the old one. Here both Claytronics Productions move one place up and the order is confirmed: **Resources needed to complete changes** under **Build Resources** lists the same wares and amounts before and after.
+
+![Before: the two Claytronics Productions near the end of the list, the resources needed](docs/images/panel_reorder_resources_before.png)![After Move up and Confirm module changes: each one place up, the same resources needed](docs/images/panel_reorder_resources_after.png)
 
 ## Options
 
@@ -71,6 +105,8 @@ The **Station Build Order** page in **Extension Options** holds:
 
 - **Keep gaps between selected modules** (on by default): selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and **Move to first** and **Move to last** put the modules together.
 - The debug level for the game log: **None**, **Debug** (one line per reorder) or **Trace** (one line per module moved).
+
+![The Station Build Order page in Extension Options](docs/images/options_page.png)
 
 ## Credits
 

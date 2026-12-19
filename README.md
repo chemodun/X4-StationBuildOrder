@@ -7,7 +7,7 @@ Change the order in which a station builds its planned modules, right in the bui
 - **Build order in the vanilla list**: **Change build order** numbers the modules the station has yet to build in the order the builder takes them, right in the build menu's own **Planned and Changed Modules** list, and they are reordered there.
 - **Game paused while reordering**: the game stays paused until the changes are confirmed or cancelled and **Done** is pressed, so no module starts building in the middle of a new order.
 - **Nothing else changes meanwhile**: until **Done**, modules cannot be added, removed, copied, dragged or rotated, plans cannot be loaded or imported, and loadouts cannot be edited; a line under the buttons says so when tried. **Undo** and **Redo** reach only the reorders until then.
-- **Station Architect**: with it installed, **Change build order** waits until its panel is collapsed and its run is over, and the panel cannot be expanded until **Done**.
+- **Station Architect** (version **1.43** or higher): with it installed, **Change build order** waits until its panel is collapsed and its run is over, and the panel cannot be expanded until **Done**.
 - **Move up, Move down, Move to first, Move to last**: select one module, or several with **Ctrl** or **Shift**, and move them together; selected modules keep their order among themselves and stay selected after the move. By default they move as one set and keep the gaps between them, and a move the whole set cannot make is not available; with the option off, the gaps close up at the top or the bottom of the order.
 - **The plan stays the same**: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 - **Checked after every reorder**: when anything but the order came out different, the moves are undone and a line under the buttons says why.
@@ -130,7 +130,7 @@ The **Station Build Order** page in **Extension Options** holds:
 
 ## Changelog
 
-### [1.00] - 2026-12-??
+### [1.00] - 2026-12-19
 
 - **Added**
   - Initial public version

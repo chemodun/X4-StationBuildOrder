@@ -638,23 +638,29 @@ function sbo.MarkOrderRow(row, r, pass)
   end
 end
 
--- Right before vanilla's setTopRow and setSelectedRow on the plan table. toprow: vanilla's; pass.topRow replaces it
--- when the cursor goes to sbo.focus.
+-- Right before vanilla's setTopRow and setSelectedRow on the plan table. toprow: vanilla's.
 function sbo.FinishPlanTable(ftable, pass, toprow)
   if not pass.shown then return end
   local menu = sbo.menu
   -- click picks one row, Ctrl and Shift several, as in the map's Property Owned list; vanilla's other rows too, unread
   ftable.properties.multiSelect = true
-  local focusRow = pass.focusRow
-  if focusRow then
-    -- vanilla's scroll rule for its selected plan row
-    local lines = math.floor((ftable:getVisibleHeight() - menu.titleData.height) / (Helper.scaleY(Helper.standardTextHeight) + Helper.borderSize))
-    if not toprow or toprow + lines - 1 < focusRow then
-      pass.topRow = math.max(1, focusRow - lines + 3)
-    elseif focusRow < toprow then
-      pass.topRow = focusRow
-    end
-    menu.selectedRows.plan = focusRow
+  if pass.focusRow then
+    pass.planTop = toprow
+    menu.selectedRows.plan = pass.focusRow
+  end
+end
+
+-- After vanilla's displayPlan: it shrinks the plan table after its setTopRow, so only now its height is final.
+function sbo.ScrollToFocus(pass)
+  local ftable, focusRow = pass.plan, pass.focusRow
+  if not (ftable and focusRow) then return end
+  local menu = sbo.menu
+  -- vanilla's line count; it can count one row more than shows
+  local lines = math.floor((ftable:getVisibleHeight() - menu.titleData.height) / (Helper.scaleY(Helper.standardTextHeight) + Helper.borderSize))
+  local top = pass.planTop
+  -- the first selected row near the top, so the rest of the selection shows under it
+  if not top or focusRow < top or focusRow > top + lines - 3 then
+    ftable:setTopRow(math.max(1, focusRow - 2))
   end
 end
 
@@ -920,7 +926,7 @@ local function hookMenu()
           ftable.setTopRow = nil
           local ok, err = pcall(sbo.FinishPlanTable, ftable, pass, toprow)
           if not ok then sbo.Error("build order rows failed: %s", tostring(err)) end
-          return ftable:setTopRow(pass.topRow or toprow)
+          return ftable:setTopRow(toprow)
         end
       elseif order == 4 and (pass.canReorder or sbo.mode) and not pass.status then
         -- a row fixes the column widths: ours go in with vanilla's first one, after its setColWidth calls
@@ -940,6 +946,10 @@ local function hookMenu()
     frame.addTable = own
     if pass.plan then pass.plan.setTopRow = nil end
     if pass.status then pass.status.addRow = nil end
+    if ok then
+      local scrolled, serr = pcall(sbo.ScrollToFocus, pass)
+      if not scrolled then sbo.Error("build order rows failed: %s", tostring(serr)) end
+    end
     sbo.shown, sbo.focus = pass.shown, nil
     if not ok then error(err, 0) end
   end

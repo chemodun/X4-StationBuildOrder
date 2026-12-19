@@ -456,6 +456,12 @@ local function floating(menu)
   return holomap ~= nil and ExtraUI.GetConstructionMapFloatingPose(holomap) ~= nil
 end
 
+-- Station Architect edits the plan too: no mode while its panel is expanded or its run (planning, packing, placing) is on.
+local function architectBusy()
+  local sa = StationArchitect
+  return sa ~= nil and (sa.expanded == true or sa.run ~= nil)
+end
+
 local function canStart()
   local menu = sbo.menu
   return sbo.mode ~= nil and sbo.shown ~= nil and sbo.run == nil and sbo.selection.movable > 0 and not menu.loadoutMode and not floating(menu)
@@ -464,7 +470,7 @@ end
 -- The game stays paused in the mode, so no module starts building while the order changes.
 function sbo.EnterMode()
   local menu = sbo.menu
-  if sbo.mode or menu.loadoutMode or not editor(menu) then return end
+  if sbo.mode or menu.loadoutMode or architectBusy() or not editor(menu) then return end
   sbo.mode = { container = menu.container }
   if not C.IsGamePaused() then
     Pause()
@@ -590,7 +596,8 @@ function sbo.AddButtonRows(stable, pass)
   if not sbo.mode then
     if not pass.canReorder then return end
     row = stable:addRow(true, {})
-    row[1]:setColSpan(6):createButton({ active = function() return reachable and not menu.loadoutMode and not floating(menu) end, mouseOverText = pageText(112) }):setText(pageText(102), { halign = "center" })
+    local mouseOver = StationArchitect and (pageText(112) .. " " .. pageText(116)) or pageText(112)
+    row[1]:setColSpan(6):createButton({ active = function() return reachable and not menu.loadoutMode and not floating(menu) and not architectBusy() end, mouseOverText = mouseOver }):setText(pageText(102), { halign = "center" })
     row[1].handlers.onClick = function() return sbo.EnterMode() end
     if not reachable then
       row = stable:addRow(false, {})

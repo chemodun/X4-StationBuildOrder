@@ -18,6 +18,8 @@
       <t id="112">Numbers the modules under "{1001,7963}" in the order the station builds them, ready to be moved, and pauses the game until "{1972092455,103}", so no module gets built while you reorder. Until then modules, plans and loadouts cannot be changed otherwise.</t>
       <t id="113">A fixed part of the plan: it keeps its place in the build order. No module can be moved in front of it; the modules before it can only be moved to the last places.</t>
       <t id="114">Ends the build order mode and the pause it started. While the plan has unconfirmed changes, press "{1001,7919}" or "{1001,7918}" first.</t>
+      <t id="115">Cannot be expanded while the build order is changed. Press "{1972092455,103}" first.</t>
+      <t id="116">Not while the "{1972092448,100}" panel is expanded or at work: collapse it, or wait for its run to end.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Moving modules: %s of %s</t>

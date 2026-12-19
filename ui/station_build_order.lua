@@ -51,8 +51,10 @@ local LOCKED_CONTEXTS = { module = true, slot = true, equipment = true, importCP
 local sbo = {
   configBlackboard = "$StationBuildOrderConfig",
   debugLevel = "none",
+  -- the selected modules move as one set, gaps kept; off: the gaps close up at the ends
+  keepGaps = true,
   menu = nil,
-  -- the build order mode: { container, paused = the mode paused the game }; nil outside it
+  -- the build order mode: { container, paused = the mode paused the game, numbers = { place key = number at entry } }; nil outside it
   mode = nil,
   -- the active run; nil between runs
   run = nil,
@@ -90,6 +92,9 @@ function sbo.ReadConfig()
   if playerId == 0 then return end
   local cfg = GetNPCBlackboard(playerId, sbo.configBlackboard)
   sbo.debugLevel = (type(cfg) == "table" and cfg.debugLevel) and tostring(cfg.debugLevel) or "none"
+  local keep
+  if type(cfg) == "table" then keep = cfg.keepGaps end
+  sbo.keepGaps = keep ~= 0 and keep ~= false
 end
 
 -- *** plan access ***
@@ -215,6 +220,8 @@ local function restore(menu, run)
     if not C.CanRedoConstructionMapChange(run.holomap) then break end
     C.RedoConstructionMapChange(run.holomap)
   end
+  -- a removal whose drop failed: the module comes back
+  if planCount(run.holomap) == run.count - 1 and C.CanUndoConstructionMapChange(run.holomap) then C.UndoConstructionMapChange(run.holomap) end
   sbo.Error("plan not restored: %d undo steps did not reach it, %d plan changes made", undone, run.steps)
   return false
 end
@@ -303,6 +310,14 @@ local function setMessage(menu, id, color, reason, name)
   sbo.message = { container = menu.container, id = id, text = msg, color = color }
 end
 
+-- The editor keeps only its last 100 steps: its own undo would take such a run back in part, leaving a module out.
+local function refuseOldUndo(menu, group)
+  sbo.Debug("undo refused: the build editor no longer holds the %d steps of that reorder", group.steps)
+  setMessage(menu, 1007, Color["text_warning"])
+  redisplay(false)
+  return true
+end
+
 -- The build menu's Undo and Redo: a run goes back or comes again as a whole, and the steps a stopped run took back
 -- are not redone. True when handled here.
 function sbo.UndoRedo(undo)
@@ -315,6 +330,7 @@ function sbo.UndoRedo(undo)
   if undo then
     group = h.undo[#h.undo]
     if not (group and group.after == now) then return false end
+    if group.tooOld then return refuseOldUndo(menu, group) end
     from, to = h.undo, h.redo
   else
     if h.junk and h.junk == now then
@@ -326,7 +342,14 @@ function sbo.UndoRedo(undo)
     from, to = h.redo, h.undo
   end
   local wanted = undo and group.before or group.after
-  if not stepAll(menu.holomap, group.steps, undo) or planPrint(menu) ~= wanted then
+  local stepped = stepAll(menu.holomap, group.steps, undo)
+  if not stepped and undo then
+    -- older runs are further down still
+    group.tooOld = true
+    h.undo = { group }
+    return refuseOldUndo(menu, group)
+  end
+  if not stepped or planPrint(menu) ~= wanted then
     if planPrint(menu) ~= now then stepAll(menu.holomap, group.steps, not undo) end
     sbo.Error("%s of a reorder did not reach the plan it should, %d steps: the menu's own %s takes over", undo and "undo" or "redo", group.steps, undo and "undo" or "redo")
     h.undo, h.redo, h.junk = {}, {}, nil
@@ -355,6 +378,12 @@ local function orderRows(menu)
     end
   end
   return rows
+end
+
+-- The same for the row's module after any move; nil when the editor does not answer.
+local function rowPlace(menu, r)
+  local pose = ExtraUI.GetConstructionMapEntryPose(menu.holomap, r.pos - 1)
+  return pose and placeKey(r.entry.macro, pose) or nil
 end
 
 local function noSelection()
@@ -401,7 +430,28 @@ end
 local function wantedOrder(rows, picks, how)
   local now, wanted = {}, {}
   for _, r in ipairs(rows) do now[#now + 1] = r.pos end
-  if how == "first" or how == "last" then
+  if sbo.keepGaps then
+    -- the picked rows shift by k places toward the first one, gaps kept; the others fill the free places in order
+    local top, bottom
+    for i, p in ipairs(now) do
+      if picks[p] then top, bottom = top or i, i end
+    end
+    if not top then return nil end
+    local k = ({ up = 1, down = -1, first = top - 1, last = bottom - #now })[how]
+    if k == 0 or top - k < 1 or bottom - k > #now then return nil end
+    local slots, j = {}, 1
+    for i, p in ipairs(now) do
+      if picks[p] then slots[i - k] = p end
+    end
+    for i = 1, #now do
+      if slots[i] then
+        wanted[i] = slots[i]
+      else
+        while picks[now[j]] do j = j + 1 end
+        wanted[i], j = now[j], j + 1
+      end
+    end
+  elseif how == "first" or how == "last" then
     local picked, rest = {}, {}
     for _, p in ipairs(now) do
       if picks[p] then picked[#picked + 1] = p else rest[#rest + 1] = p end
@@ -467,11 +517,25 @@ local function canStart()
   return sbo.mode ~= nil and sbo.shown ~= nil and sbo.run == nil and sbo.selection.movable > 0 and not menu.loadoutMode and not floating(menu)
 end
 
+-- With gaps kept the selection moves as one set: not toward an end one of its movable rows already stands at.
+local function canShift(how)
+  if not sbo.keepGaps then return true end
+  local rows = orderRows(sbo.menu)
+  local edge = (how == "up" or how == "first") and rows[1] or rows[#rows]
+  return edge ~= nil and not (edge.movable and sbo.selection.picked[edge.pos])
+end
+
 -- The game stays paused in the mode, so no module starts building while the order changes.
 function sbo.EnterMode()
   local menu = sbo.menu
   if sbo.mode or menu.loadoutMode or architectBusy() or not editor(menu) then return end
-  sbo.mode = { container = menu.container }
+  -- a row whose number differs from this one shows it too, until Done
+  local numbers = {}
+  for i, r in ipairs(orderRows(menu)) do
+    local place = rowPlace(menu, r)
+    if place then numbers[place] = i end
+  end
+  sbo.mode = { container = menu.container, numbers = numbers }
   if not C.IsGamePaused() then
     Pause()
     sbo.mode.paused = true
@@ -546,7 +610,10 @@ function sbo.PreparePass(pass)
   if not sbo.mode or #rows == 0 then return end
   syncSelection(menu, rows)
   pass.byPos = {}
-  for _, r in ipairs(rows) do pass.byPos[r.pos] = r end
+  for _, r in ipairs(rows) do
+    r.place = rowPlace(menu, r)
+    pass.byPos[r.pos] = r
+  end
 end
 
 -- A row of vanilla's "Planned and Changed Modules" group that is an order row: numbered in build order, selectable.
@@ -558,9 +625,12 @@ function sbo.MarkOrderRow(row, r, pass)
   row.rowdata.order = r
   row.properties.multiSelected = sbo.selection.picked[r.pos] ~= nil
   if r.pos == sbo.focus then pass.focusRow = row.index end
+  local label = pass.count .. ". "
+  local before = r.place and sbo.mode and sbo.mode.numbers[r.place]
+  if before and before ~= pass.count then label = string.format("%d. [%d] ", pass.count, before) end
   local text = row[2].properties
   if type(text.text) == "string" then
-    text.text = string.gsub(text.text, "^(%s*)", "%1" .. pass.count .. ". ", 1)
+    text.text = string.gsub(text.text, "^(%s*)", "%1" .. label, 1)
   end
   if r.pinned then
     text.color = Color["text_inactive"]
@@ -615,7 +685,7 @@ function sbo.AddButtonRows(stable, pass)
   for i, b in ipairs(buttons) do
     if i % 2 == 1 then row = stable:addRow(true, {}) end
     local col, how = b[1], b[3]
-    row[col]:setColSpan(3):createButton({ active = function() return reachable and canStart() end, mouseOverText = pageText(111) }):setText(b[2], { halign = "center" })
+    row[col]:setColSpan(3):createButton({ active = function() return reachable and canStart() and canShift(how) end, mouseOverText = pageText(111) }):setText(b[2], { halign = "center" })
     row[col].handlers.onClick = function() return sbo.Start(how) end
   end
   row = stable:addRow(true, {})
@@ -949,13 +1019,14 @@ local function hookMenu()
     return undoHelper(undo, ...)
   end
 
-  -- any other plan change empties the editor's redo, and with it the runs and steps recorded there
+  -- any other plan change empties the editor's redo, and Confirm its undo too: the runs recorded there go with them
   local refreshPlan = menu.refreshPlan
   menu.refreshPlan = function(...)
     refreshPlan(...)
     local h = sbo.history
-    if h and h.holomap == menu.holomap and menu.holomap and menu.holomap ~= 0 and not C.CanRedoConstructionMapChange(menu.holomap) then
-      h.redo, h.junk = {}, nil
+    if h and h.holomap == menu.holomap and menu.holomap and menu.holomap ~= 0 then
+      if not C.CanRedoConstructionMapChange(menu.holomap) then h.redo, h.junk = {}, nil end
+      if not C.CanUndoConstructionMapChange(menu.holomap) then h.undo = {} end
     end
   end
 

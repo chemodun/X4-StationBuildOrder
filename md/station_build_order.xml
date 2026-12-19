@@ -23,6 +23,7 @@
       <actions>
         <set_value name="$cfg" exact="table[
           $debugLevel = 'none',
+          $keepGaps = 1,
         ]" />
         <do_if value="@player.entity.$StationBuildOrderConfig == null">
           <set_value name="player.entity.$StationBuildOrderConfig" exact="$cfg" />
@@ -67,6 +68,19 @@
             <set_value name="$cfg" exact="player.entity.$StationBuildOrderConfig" />
 
             <run_actions ref="md.Options_Helper.Add_Title_Row">
+              <param name="title" value="{1972092455, 90000}" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'keepGaps'" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="11" />
+              <param name="text" value="{1972092455, 90001}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
+              <param name="mouseOverText" value="{1972092455, 90002}" />
+            </run_actions>
+
+            <run_actions ref="md.Options_Helper.Add_Title_Row">
               <param name="title" value="{1972092455, 90900}" />
             </run_actions>
             <set_value name="$debugLevelOptions" exact="[
@@ -94,6 +108,21 @@
             <remove_value name="$debugLevelIndexes" />
             <remove_value name="$debugLevelCurrentIndex" />
             <remove_value name="$cfg" />
+          </actions>
+        </cue>
+
+        <cue name="Handle_Checkbox_Changed" instantiate="true" version="1">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <set_value name="$resultTable" exact="player.entity.$StationBuildOrderConfig" />
+            <include_actions ref="md.Options_Helper.Process_Checkbox_Changed" />
+            <remove_value name="$resultTable" />
+            <raise_lua_event name="'StationBuildOrder.ConfigChanged'" />
+            <include_actions ref="ReadDebugChances" />
+            <debug_text text="'StationBuildOrder: Options: %s set to %s'.[event.param.$echo.$valueId, @event.param.$checked]" chance="$debugChance" />
+            <include_actions ref="ClearDebugChances" />
           </actions>
         </cue>
 

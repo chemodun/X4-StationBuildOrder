@@ -9,6 +9,7 @@ Change the order in which a station builds its planned modules, right in the bui
 [*] [b]Nothing else changes meanwhile[/b]: until [b]Done[/b], modules cannot be added, removed, copied, dragged or rotated, plans cannot be loaded or imported, and loadouts cannot be edited; a line under the buttons says so when tried. [b]Undo[/b] and [b]Redo[/b] reach only the reorders until then.
 [*] [b]Station Architect[/b] (version [b]1.43[/b] or higher): with it installed, [b]Change build order[/b] waits until its panel is collapsed and its run is over, and the panel cannot be expanded until [b]Done[/b].
 [*] [b]Move up, Move down, Move to first, Move to last[/b]: select one module, or several with [b]Ctrl[/b] or [b]Shift[/b], and move them together; selected modules keep their order among themselves and stay selected after the move. By default they move as one set and keep the gaps between them, and a move the whole set cannot make is not available; with the option off, the gaps close up at the top or the bottom of the order.
+[*] [b]Move to...[/b]: move the selected modules together straight to a module clicked in the list.
 [*] [b]The plan stays the same[/b]: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 [*] [b]Checked after every reorder[/b]: when anything but the order came out different, the moves are undone and a line under the buttons says why.
 [*] [b]Any plan[/b]: modules of a plan loaded from a file or made by a script move as well, also where the build editor would not let you place them by hand today.
@@ -85,6 +86,11 @@ Open the build menu of a station ([b]Station Configuration[/b]). When the statio
 [/list]
 [spoiler][img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_moved.png[/img][/spoiler]
 [spoiler][img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_moved.png[/img][/spoiler]
+
+   To move them further in one go, press [b]Move to...[/b] and click the module they should go to: further up they go right in front of it, further down right behind it, so a click on the last module puts them all at the end. With gaps between them and [b]Keep gaps between selected modules[/b] on, the first one takes the clicked place and the others follow with their gaps: 55 and 58 of 88 go to 12 and 15 with a click on 12. They cannot go where the others do not fit below: here 85 is the last place for the first one, and a click on 86, 87 or 88 moves nothing and says so. With the keyboard or a gamepad, go to the module and select it. [b]Cancel[/b] ends the wait without a move.
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/reorder_move_to.png[/img][/spoiler]
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/panel_reorder_move_to.png[/img][/spoiler]
 [list=1]
 [*] Press [b]Confirm module changes[/b] to keep the new order, or [b]Cancel module changes[/b] to drop it.
 [/list]
@@ -119,7 +125,7 @@ A new order needs the same wares as the old one. Here both Claytronics Productio
 
 The [b]Station Build Order[/b] page in [b]Extension Options[/b] holds:
 [list]
-[*] [b]Keep gaps between selected modules[/b] (on by default): selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and [b]Move to first[/b] and [b]Move to last[/b] put the modules together.
+[*] [b]Keep gaps between selected modules[/b] (on by default): selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and [b]Move to first[/b], [b]Move to last[/b] and [b]Move to...[/b] put the modules together.
 [*] The debug level for the game log: [b]None[/b], [b]Debug[/b] (one line per reorder) or [b]Trace[/b] (one line per module moved).
 [/list]
 [spoiler][img]https://raw.githubusercontent.com/chemodun/X4-StationBuildOrder/refs/heads/main/docs/images/options_page.png[/img][/spoiler]
@@ -140,6 +146,13 @@ The [b]Station Build Order[/b] page in [b]Extension Options[/b] holds:
 [/list]
 [size=130][u]Changelog[/u][/size]
 
+[size=125][u][1.01] - 2026-12-22[/u][/size]
+[list]
+[*] [b]Added[/b]
+[list]
+[*] [b]Move to...[/b]: move the selected modules straight to a module clicked in the list.
+[/list]
+[/list]
 [size=125][u][1.00] - 2026-12-19[/u][/size]
 [list]
 [*] [b]Added[/b]

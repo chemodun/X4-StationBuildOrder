@@ -12,6 +12,7 @@
       <t id="101">Ganz nach unten</t>
       <t id="102">Baureihenfolge ändern</t>
       <t id="103">Fertig</t>
+      <t id="104">Verschieben nach...</t>
 
       <!-- Build order (110-119) -->
       <t id="111">Die Station baut ihre geplanten Module in der Reihenfolge ihrer Nummern unter "{1001,7963}". Wähle dort Module aus und verschiebe sie, mehrere bei gedrückter Strg- oder Umschalttaste: Nur die Reihenfolge ändert sich, jedes Modul behält seine Position, Ausrüstung und Ressourcen. Eine Zahl in eckigen Klammern ist die Nummer, die das Modul hatte, als "{1972092455,102}" gedrückt wurde. Drücke "{1001,7919}", um die neue Reihenfolge zu behalten.</t>
@@ -20,6 +21,7 @@
       <t id="114">Beendet den Baureihenfolge-Modus und die Pause, die er gestartet hat. Solange der Plan unbestätigte Änderungen hat, drücke zuerst "{1001,7919}" oder "{1001,7918}".</t>
       <t id="115">Kann nicht ausgeklappt werden, solange die Baureihenfolge geändert wird. Drücke zuerst "{1972092455,103}".</t>
       <t id="116">Nicht, solange das Panel "{1972092448,100}" ausgeklappt ist oder arbeitet: Klappe es ein oder warte, bis sein Lauf endet.</t>
+      <t id="117">Verschiebt die ausgewählten Module gemeinsam zu dem Modul, das du danach in der Liste anklickst; ein Klick auf das letzte setzt sie alle ans Ende. Gibt es Lücken zwischen ihnen und ist "{1972092455,90001}" eingeschaltet, nimmt das erste den angeklickten Platz ein, und die anderen brauchen darunter Platz.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Module werden verschoben: %s von %s</t>
@@ -38,11 +40,13 @@
       <t id="1013">der Plan nach dem Verschieben weicht vom Plan davor ab</t>
       <t id="1014">der Baueditor war nicht erreichbar</t>
       <t id="1020">Die Baureihenfolge ist wieder wie beim Drücken von "{1972092455,102}", aber die unterwegs verschobenen Module gelten weiterhin als geändert. Drücke "{1001,7919}" oder "{1001,7918}".</t>
+      <t id="1021">Klicke auf das Modul, zu dem die ausgewählten Module verschoben werden sollen, oder drücke "{1001,64}".</t>
+      <t id="1022">Die ausgewählten Module können nicht dorthin verschoben werden: Mit den Lücken zwischen ihnen kann das erste nicht weiter nach unten als bis %s. Klicke auf ein anderes Modul oder drücke "{1001,64}".</t>
 
       <!-- Section: Build order (90000) -->
       <t id="90000">Baureihenfolge</t>
       <t id="90001">Lücken zwischen ausgewählten Modulen beibehalten</t>
-      <t id="90002">Ein: Ausgewählte Module bewegen sich als eine Gruppe und behalten die Lücken zwischen sich; ein Schritt, den die ganze Gruppe nicht machen kann, ist nicht verfügbar. Aus: Die Lücken schließen sich, sobald das äußerste Modul den Anfang oder das Ende der Reihenfolge erreicht, und "{1972092455,100}" und "{1972092455,101}" rücken die Module zusammen.</t>
+      <t id="90002">Ein: Ausgewählte Module bewegen sich als eine Gruppe und behalten die Lücken zwischen sich; ein Schritt, den die ganze Gruppe nicht machen kann, ist nicht verfügbar. Aus: Die Lücken schließen sich, sobald das äußerste Modul den Anfang oder das Ende der Reihenfolge erreicht, und "{1972092455,100}", "{1972092455,101}" und "{1972092455,104}" rücken die Module zusammen.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debug</t>

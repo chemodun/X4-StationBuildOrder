@@ -12,6 +12,7 @@
       <t id="101">Placer en dernier</t>
       <t id="102">Changer l'ordre de construction</t>
       <t id="103">Terminé</t>
+      <t id="104">Déplacer vers...</t>
 
       <!-- Build order (110-119) -->
       <t id="111">La station construit ses modules prévus dans l'ordre de leurs numéros sous "{1001,7963}". Sélectionnez-y des modules et déplacez-les, plusieurs avec Ctrl ou Maj : seul l'ordre change, chaque module garde sa place, son chargement et ses ressources. Un numéro entre crochets est le numéro qu'avait le module lors de l'appui sur "{1972092455,102}". Appuyez sur "{1001,7919}" pour garder le nouvel ordre.</t>
@@ -20,6 +21,7 @@
       <t id="114">Quitte le mode d'ordre de construction et la pause qu'il a déclenchée. Si le plan comporte des modifications non confirmées, appuyez d'abord sur "{1001,7919}" ou "{1001,7918}".</t>
       <t id="115">Impossible de développer le panneau pendant le changement de l'ordre de construction. Appuyez d'abord sur "{1972092455,103}".</t>
       <t id="116">Indisponible tant que le panneau "{1972092448,100}" est développé ou actif : réduisez-le ou attendez la fin de son exécution.</t>
+      <t id="117">Déplace ensemble les modules sélectionnés vers le module sur lequel vous cliquez ensuite dans la liste ; un clic sur le dernier les place tous à la fin. S'il y a des écarts entre eux et que "{1972092455,90001}" est activé, le premier prend la place du module cliqué et les autres ont besoin de place en dessous.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Déplacement des modules : %s sur %s</t>
@@ -38,11 +40,13 @@
       <t id="1013">le plan après le déplacement diffère du plan d'avant</t>
       <t id="1014">l'éditeur de construction était inaccessible</t>
       <t id="1020">L'ordre de construction est revenu à ce qu'il était lors de l'appui sur "{1972092455,102}", mais les modules déplacés entre-temps comptent toujours comme modifiés. Appuyez sur "{1001,7919}" ou "{1001,7918}".</t>
+      <t id="1021">Cliquez sur le module vers lequel déplacer les modules sélectionnés, ou appuyez sur "{1001,64}".</t>
+      <t id="1022">Les modules sélectionnés ne peuvent pas être déplacés à cet endroit : avec les écarts entre eux, le premier ne peut pas descendre plus bas que %s. Cliquez sur un autre module ou appuyez sur "{1001,64}".</t>
 
       <!-- Section: Build order (90000) -->
       <t id="90000">Ordre de construction</t>
       <t id="90001">Conserver les écarts entre les modules sélectionnés</t>
-      <t id="90002">Activé : les modules sélectionnés se déplacent comme un seul ensemble et conservent les écarts entre eux ; un déplacement que l'ensemble entier ne peut pas faire n'est pas disponible. Désactivé : les écarts se resserrent quand le module en bout de sélection atteint le haut ou le bas de l'ordre, et "{1972092455,100}" et "{1972092455,101}" regroupent les modules.</t>
+      <t id="90002">Activé : les modules sélectionnés se déplacent comme un seul ensemble et conservent les écarts entre eux ; un déplacement que l'ensemble entier ne peut pas faire n'est pas disponible. Désactivé : les écarts se resserrent quand le module en bout de sélection atteint le haut ou le bas de l'ordre, et "{1972092455,100}", "{1972092455,101}" et "{1972092455,104}" regroupent les modules.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Débogage</t>

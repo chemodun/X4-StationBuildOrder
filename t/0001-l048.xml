@@ -12,6 +12,7 @@
       <t id="101">Przesuń na koniec</t>
       <t id="102">Zmień kolejność budowy</t>
       <t id="103">Gotowe</t>
+      <t id="104">Przesuń do...</t>
 
       <!-- Build order (110-119) -->
       <t id="111">Stacja buduje zaplanowane moduły w kolejności ich numerów w sekcji "{1001,7963}". Wybierz tam moduły i przesuń je, kilka naraz, przytrzymując Ctrl lub Shift: zmienia się tylko kolejność, każdy moduł zachowuje swoją pozycję, konfigurację i surowce. Liczba w nawiasach kwadratowych to numer modułu w chwili naciśnięcia "{1972092455,102}". Naciśnij "{1001,7919}", aby zachować nową kolejność.</t>
@@ -20,6 +21,7 @@
       <t id="114">Kończy tryb zmiany kolejności budowy i pauzę, którą rozpoczął. Jeśli plan ma niepotwierdzone zmiany, najpierw naciśnij "{1001,7919}" lub "{1001,7918}".</t>
       <t id="115">Nie można rozwinąć podczas zmiany kolejności budowy. Najpierw naciśnij "{1972092455,103}".</t>
       <t id="116">Niedostępne, gdy panel "{1972092448,100}" jest rozwinięty lub pracuje: zwiń go albo poczekaj, aż zakończy działanie.</t>
+      <t id="117">Przesuwa wybrane moduły razem do modułu klikniętego następnie na liście; kliknięcie ostatniego ustawia je wszystkie na końcu. Jeśli są między nimi luki, a opcja "{1972092455,90001}" jest włączona, pierwszy zajmuje miejsce klikniętego modułu, a pozostałe muszą zmieścić się poniżej.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Przesuwanie modułów: %s z %s</t>
@@ -38,11 +40,13 @@
       <t id="1013">plan po przesunięciu różni się od planu sprzed przesunięcia</t>
       <t id="1014">brak dostępu do edytora budowy</t>
       <t id="1020">Kolejność budowy jest z powrotem taka jak w chwili naciśnięcia "{1972092455,102}", ale moduły przesunięte po drodze nadal liczą się jako zmienione. Naciśnij "{1001,7919}" lub "{1001,7918}".</t>
+      <t id="1021">Kliknij moduł, do którego mają zostać przesunięte wybrane moduły, lub naciśnij "{1001,64}".</t>
+      <t id="1022">Wybranych modułów nie można tam przesunąć: z lukami między nimi pierwszy nie może znaleźć się niżej niż numer %s. Kliknij inny moduł lub naciśnij "{1001,64}".</t>
 
       <!-- Section: Build order (90000) -->
       <t id="90000">Kolejność budowy</t>
       <t id="90001">Zachowaj luki między wybranymi modułami</t>
-      <t id="90002">Włączone: wybrane moduły przesuwają się jako jedna grupa i zachowują luki między sobą; ruch, którego cała grupa nie może wykonać, jest niedostępny. Wyłączone: luki zamykają się, gdy skrajny moduł dotrze do początku lub końca kolejności, a "{1972092455,100}" i "{1972092455,101}" ustawiają moduły obok siebie.</t>
+      <t id="90002">Włączone: wybrane moduły przesuwają się jako jedna grupa i zachowują luki między sobą; ruch, którego cała grupa nie może wykonać, jest niedostępny. Wyłączone: luki zamykają się, gdy skrajny moduł dotrze do początku lub końca kolejności, a "{1972092455,100}", "{1972092455,101}" i "{1972092455,104}" ustawiają moduły obok siebie.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debugowanie</t>

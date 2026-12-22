@@ -12,6 +12,7 @@
       <t id="101">Move to last</t>
       <t id="102">Change build order</t>
       <t id="103">Done</t>
+      <t id="104">Move to...</t>
 
       <!-- Build order (110-119) -->
       <t id="111">The station builds its planned modules in the order of their numbers under "{1001,7963}". Select modules there and move them, several with Ctrl or Shift: only the order changes, every module keeps its place, loadout and resources. A number in square brackets is the module's number when "{1972092455,102}" was pressed. Press "{1001,7919}" to keep the new order.</t>
@@ -20,6 +21,7 @@
       <t id="114">Ends the build order mode and the pause it started. While the plan has unconfirmed changes, press "{1001,7919}" or "{1001,7918}" first.</t>
       <t id="115">Cannot be expanded while the build order is changed. Press "{1972092455,103}" first.</t>
       <t id="116">Not while the "{1972092448,100}" panel is expanded or at work: collapse it, or wait for its run to end.</t>
+      <t id="117">Moves the selected modules together to a module clicked next in the list; a click on the last one puts them all at the end. With gaps between them and "{1972092455,90001}" on, the first one takes the clicked place, and the others need room below it.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Moving modules: %s of %s</t>
@@ -38,11 +40,13 @@
       <t id="1013">the plan after the move differs from the plan before</t>
       <t id="1014">the build editor could not be reached</t>
       <t id="1020">The build order is back as it was when "{1972092455,102}" was pressed, but the modules moved on the way still count as changed. Press "{1001,7919}" or "{1001,7918}".</t>
+      <t id="1021">Click the module to move the selected modules to, or press "{1001,64}".</t>
+      <t id="1022">The selected modules cannot be moved there: with the gaps between them, the first one can go no further down than %s. Click another module, or press "{1001,64}".</t>
 
       <!-- Section: Build order (90000) -->
       <t id="90000">Build Order</t>
       <t id="90001">Keep gaps between selected modules</t>
-      <t id="90002">On: selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and "{1972092455,100}" and "{1972092455,101}" put the modules together.</t>
+      <t id="90002">On: selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and "{1972092455,100}", "{1972092455,101}" and "{1972092455,104}" put the modules together.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debug</t>

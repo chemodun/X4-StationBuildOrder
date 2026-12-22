@@ -79,6 +79,9 @@ local sbo = {
   history = nil,
   -- an Undo or Redo by moving again, waiting for Yes or No: { container, undo, group, print, moves }
   offer = nil,
+  -- "Move to..." waits for the row the selection goes to: { clicked = its order row, false when not
+  -- numbered; limit = the last number that fits, after a click further down }
+  target = nil,
   -- [true] Undo, [false] Redo has a reorder to cross at this plan
   canCross = {},
   -- vanilla's Undo and Redo cells as shown: { table, [true] = { engine, shown }, [false] = ... }
@@ -422,11 +425,39 @@ function sbo.ReadSelection()
   setSelection(sbo.shown.container, sbo.shown.count, rows, picked)
 end
 
--- The unbuilt positions now and in the wanted order; nil when the order stays. picks: plan position -> true.
-local function wantedOrder(rows, picks, how)
-  local now, wanted = {}, {}
+-- The numbers of the picked rows after a click on row number target, number -> position. With gaps to keep the first one
+-- takes the clicked number: nil and the last number it can take when the rest does not fit below. Else the group goes
+-- right behind the clicked module going down, right in front of it going up.
+local function slotsAt(now, picks, target)
+  local list, before, slots = {}, 0, {}
+  for i, p in ipairs(now) do
+    if picks[p] then
+      list[#list + 1] = i
+      if i < target then before = before + 1 end
+    end
+  end
+  if #list == 0 then return slots end
+  local span = list[#list] - list[1]
+  if sbo.keepGaps and span >= #list then
+    if target > #now - span then return nil, #now - span end
+    for _, i in ipairs(list) do slots[target + i - list[1]] = now[i] end
+  else
+    local place = target - before + (before == #list and 1 or 0)
+    for i, at in ipairs(list) do slots[place + i - 1] = now[at] end
+  end
+  return slots
+end
+
+-- The unbuilt positions now and in the wanted order; nil when the order stays, with the last number that fits when target
+-- is too far down. picks: plan position -> true; target: the clicked row's number with how "to".
+local function wantedOrder(rows, picks, how, target)
+  local now, wanted, slots = {}, {}, nil
   for _, r in ipairs(rows) do now[#now + 1] = r.pos end
-  if sbo.keepGaps then
+  if how == "to" then
+    local limit
+    slots, limit = slotsAt(now, picks, target)
+    if not slots then return nil, nil, limit end
+  elseif sbo.keepGaps then
     -- the picked rows shift by k places toward the first one, gaps kept; the others fill the free places in order
     local top, bottom
     for i, p in ipairs(now) do
@@ -435,10 +466,13 @@ local function wantedOrder(rows, picks, how)
     if not top then return nil end
     local k = ({ up = 1, down = -1, first = top - 1, last = bottom - #now })[how]
     if k == 0 or top - k < 1 or bottom - k > #now then return nil end
-    local slots, j = {}, 1
+    slots = {}
     for i, p in ipairs(now) do
       if picks[p] then slots[i - k] = p end
     end
+  end
+  if slots then
+    local j = 1
     for i = 1, #now do
       if slots[i] then
         wanted[i] = slots[i]
@@ -510,7 +544,7 @@ end
 
 local function canStart()
   local menu = sbo.menu
-  return sbo.mode ~= nil and sbo.shown ~= nil and sbo.run == nil and sbo.selection.movable > 0 and not menu.loadoutMode and not floating(menu)
+  return sbo.mode ~= nil and sbo.shown ~= nil and sbo.run == nil and sbo.target == nil and sbo.selection.movable > 0 and not menu.loadoutMode and not floating(menu)
 end
 
 -- An Undo or Redo by moving again can start: as a reorder, without a selection.
@@ -576,7 +610,7 @@ end
 local function leaveMode()
   local mode = sbo.mode
   if not mode then return end
-  sbo.mode, sbo.shown, sbo.offer = nil, nil, nil
+  sbo.mode, sbo.shown, sbo.offer, sbo.target = nil, nil, nil, nil
   sbo.selection, sbo.message = noSelection(), nil
   if mode.paused then Unpause() end
   -- vanilla's own rule: no picking while the mouse is over a table
@@ -735,8 +769,16 @@ function sbo.AddButtonRows(stable, pass)
     row[col].handlers.onClick = function() return sbo.Start(how) end
   end
   row = stable:addRow(true, {})
+  if sbo.target then
+    row[1]:setColSpan(6):createButton({}):setText(ReadText(1001, 64), { halign = "center" })
+    row[1].handlers.onClick = function() return sbo.DropTarget() end
+  else
+    row[1]:setColSpan(6):createButton({ active = function() return reachable and canStart() end, mouseOverText = pageText(117) }):setText(pageText(104), { halign = "center" })
+    row[1].handlers.onClick = function() return sbo.PickTarget() end
+  end
+  row = stable:addRow(true, {})
   -- unconfirmed changes (vanilla's Cancel active) are confirmed or cancelled first, still paused
-  row[1]:setColSpan(6):createButton({ active = function() return sbo.run == nil and not menu.haschanges end, mouseOverText = pageText(114) }):setText(pageText(103), { halign = "center" })
+  row[1]:setColSpan(6):createButton({ active = function() return sbo.run == nil and sbo.target == nil and not menu.haschanges end, mouseOverText = pageText(114) }):setText(pageText(103), { halign = "center" })
   row[1].handlers.onClick = function() return sbo.LeaveMode() end
 
   local run = sbo.run
@@ -748,6 +790,10 @@ function sbo.AddButtonRows(stable, pass)
   elseif not reachable then
     row = stable:addRow(false, {})
     row[1]:setColSpan(6):createText(pageText(1004), { wordwrap = true, color = Color["text_error"] })
+  elseif sbo.target then
+    local limit = sbo.target.limit
+    row = stable:addRow(false, {})
+    row[1]:setColSpan(6):createText(limit and string.format(pageText(1022), limit) or pageText(1021), { wordwrap = true, color = limit and Color["text_error"] or Color["text_warning"] })
   elseif sbo.offer and sbo.offer.container == menu.container then
     local offer = sbo.offer
     row = stable:addRow(false, {})
@@ -824,11 +870,12 @@ local function launch(menu, snap, how, order, wanted, picks, cross)
   redisplay(false)
 end
 
-function sbo.Start(how)
+-- target: with how "to", the number of the row clicked.
+function sbo.Start(how, target)
   local menu = sbo.menu
-  if not canStart() then return end
+  if not canStart() then return redisplay(false) end
   sbo.ReadConfig()
-  if not editor(menu) then return end
+  if not editor(menu) then return redisplay(false) end
   sbo.offer = nil
   local snap = snapshot(menu)
   if not snap then
@@ -843,7 +890,15 @@ function sbo.Start(how)
   for _, r in ipairs(rows) do
     if r.movable and sbo.selection.picked[r.pos] then picks[r.pos] = true end
   end
-  local now, wanted = wantedOrder(rows, picks, how)
+  local now, wanted, limit = wantedOrder(rows, picks, how, target)
+  if how == "to" then how = string.format("to %d", target) end
+  if limit then
+    sbo.Debug("%s refused: with its gaps the selection fits up to %d", how, limit)
+    -- the wait goes on for another click
+    sbo.target = { limit = limit }
+    redisplay(false)
+    return
+  end
   if not now then
     sbo.Debug("%s: the order stays as it is", how)
     redisplay(false)
@@ -852,6 +907,31 @@ function sbo.Start(how)
   local places = {}
   for p in pairs(sbo.selection.picked) do places[placeKey(snap.recs[p].macro, snap.recs[p].pose)] = true end
   launch(menu, snap, how, now, wanted, places)
+end
+
+function sbo.PickTarget()
+  if not canStart() then return end
+  sbo.offer = nil
+  sbo.target = {}
+  redisplay(false)
+end
+
+function sbo.DropTarget()
+  sbo.target = nil
+  redisplay(false)
+end
+
+-- The row clicked for "Move to...". Not a numbered one: the wait goes on.
+function sbo.TakeTarget()
+  local menu, clicked = sbo.menu, sbo.target.clicked
+  sbo.target.clicked = nil
+  -- the click moved the highlight: a redisplay marks the selection again
+  if not clicked then return redisplay(false) end
+  sbo.target = nil
+  for i, r in ipairs(orderRows(menu)) do
+    if r.pos == clicked.pos then return sbo.Start("to", i) end
+  end
+  redisplay(false)
 end
 
 local function fail(run, reason)
@@ -1041,7 +1121,7 @@ end
 -- holds them (its last 100), else by moving its modules again, asked first and only in the mode. True when handled here.
 function sbo.UndoRedo(undo)
   local menu = sbo.menu
-  if sbo.run then return true end
+  if sbo.run or sbo.target then return true end
   sbo.offer = nil
   local h = sbo.history
   if not (h and h.holomap == menu.holomap and editor(menu)) then return passOn(nil, nil, undo) end
@@ -1148,7 +1228,7 @@ local function syncTitleButtons(menu)
       s = { engine = engine, shown = engine }
       t[undo] = s
     end
-    local want = sbo.canCross[undo] == true or (engine and not sbo.mode)
+    local want = not sbo.target and (sbo.canCross[undo] == true or (engine and not sbo.mode))
     if want ~= s.shown then
       local desc = Helper.createButton(nil, Helper.createButtonIcon(b.icon, nil, 255, 255, 255, 100, nil, nil, 0, 0), true, want, 0, 0, 0, menu.titleData.height, nil, nil, nil,
         ReadText(1026, b.text) .. Helper.formatOptionalShortcut(" (%s)", "action", b.action))
@@ -1235,12 +1315,31 @@ local function hookMenu()
 
   -- the selection of the order rows is the plan table's own
   local onRowChanged = menu.onRowChanged
-  menu.onRowChanged = function(row, rowdata, uitable, ...)
-    onRowChanged(row, rowdata, uitable, ...)
-    if uitable == menu.plantable and sbo.shown and not sbo.run then
+  menu.onRowChanged = function(row, rowdata, uitable, modified, input, ...)
+    local target = uitable == menu.plantable and sbo.target
+    if target and input == "mouse" then
+      -- names the place and selects nothing; taken in onUpdate, as no display may be rebuilt in here
+      target.clicked = type(rowdata) == "table" and rowdata.order or false
+      return
+    end
+    onRowChanged(row, rowdata, uitable, modified, input, ...)
+    if uitable == menu.plantable and sbo.shown and not sbo.run and not target then
       local ok, err = pcall(sbo.ReadSelection)
       if not ok then sbo.Error("reading the selection failed: %s", tostring(err)) end
     end
+  end
+
+  -- Enter or the gamepad's select names the row under the cursor; a click came through onRowChanged
+  local onSelectElement = menu.onSelectElement
+  menu.onSelectElement = function(uitable, modified, row, isdblclick, input, ...)
+    if sbo.target and uitable == menu.plantable then
+      if input ~= "mouse" then
+        local rowdata = Helper.getCurrentRowData(menu, uitable)
+        sbo.target.clicked = type(rowdata) == "table" and rowdata.order or false
+      end
+      return
+    end
+    return onSelectElement(uitable, modified, row, isdblclick, input, ...)
   end
 
   local onUpdate = menu.onUpdate
@@ -1248,6 +1347,13 @@ local function hookMenu()
     -- vanilla applies it at once: no module is picked, dragged or right-clicked in the build view
     if sbo.mode then menu.picking = false end
     onUpdate(...)
+    if sbo.target and sbo.target.clicked ~= nil then
+      local ok, err = pcall(sbo.TakeTarget)
+      if not ok then
+        sbo.target = nil
+        sbo.Error("moving to the clicked module failed: %s", tostring(err))
+      end
+    end
     if sbo.run then
       local ok, err = pcall(sbo.Tick)
       if not ok then
@@ -1315,7 +1421,7 @@ local function hookMenu()
     local fn = menu[name]
     if type(fn) == "function" then
       menu[name] = function(...)
-        sbo.history, sbo.offer, sbo.canCross = nil, nil, {}
+        sbo.history, sbo.offer, sbo.target, sbo.canCross = nil, nil, nil, {}
         fn(...)
         if sbo.mode then
           local side = editor(menu) and planSide(menu)
@@ -1333,7 +1439,7 @@ local function hookMenu()
     local ok, err = pcall(leaveMode)
     if not ok then sbo.Error("leaving the build order mode failed: %s", tostring(err)) end
     sbo.mode, sbo.run, sbo.message, sbo.history, sbo.shown, sbo.focus = nil, nil, nil, nil, nil, nil
-    sbo.offer, sbo.canCross, sbo.titleButtons = nil, {}, nil
+    sbo.offer, sbo.target, sbo.canCross, sbo.titleButtons = nil, nil, {}, nil
     sbo.selection = noSelection()
     return cleanup(...)
   end

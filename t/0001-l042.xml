@@ -12,6 +12,7 @@
       <t id="101">Posunout na konec</t>
       <t id="102">Změnit pořadí stavby</t>
       <t id="103">Hotovo</t>
+      <t id="104">Posunout na...</t>
 
       <!-- Build order (110-119) -->
       <t id="111">Stanice staví své plánované moduly v pořadí jejich čísel v seznamu "{1001,7963}". Vyberte tam moduly a posuňte je, více najednou se stisknutou klávesou Ctrl nebo Shift: mění se jen pořadí, každý modul si ponechá svou pozici, výzbroj i suroviny. Číslo v hranatých závorkách je číslo, které modul měl při stisknutí "{1972092455,102}". Nové pořadí zachováte stisknutím "{1001,7919}".</t>
@@ -20,6 +21,7 @@
       <t id="114">Ukončí režim změny pořadí stavby a pauzu, kterou spustil. Pokud má plán nepotvrzené změny, stiskněte nejprve "{1001,7919}" nebo "{1001,7918}".</t>
       <t id="115">Nelze rozbalit, dokud se mění pořadí stavby. Nejprve stiskněte "{1972092455,103}".</t>
       <t id="116">Nelze, dokud je panel "{1972092448,100}" rozbalený nebo pracuje: sbalte ho, nebo počkejte, až jeho běh skončí.</t>
+      <t id="117">Posune vybrané moduly společně k modulu, na který poté kliknete v seznamu; kliknutí na poslední je všechny umístí na konec. Jsou-li mezi nimi mezery a "{1972092455,90001}" je zapnuto, první zaujme místo modulu, na který kliknete, a ostatní potřebují místo pod ním.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Posouvání modulů: %s z %s</t>
@@ -38,11 +40,13 @@
       <t id="1013">plán po posunutí se liší od plánu před posunutím</t>
       <t id="1014">editor stavby nebyl dostupný</t>
       <t id="1020">Pořadí stavby je zpět takové, jaké bylo při stisknutí "{1972092455,102}", ale moduly posunuté mezitím se stále počítají jako změněné. Stiskněte "{1001,7919}" nebo "{1001,7918}".</t>
+      <t id="1021">Klikněte na modul, ke kterému se mají vybrané moduly posunout, nebo stiskněte "{1001,64}".</t>
+      <t id="1022">Vybrané moduly tam nelze posunout: s mezerami mezi nimi se první nemůže dostat níže než na číslo %s. Klikněte na jiný modul, nebo stiskněte "{1001,64}".</t>
 
       <!-- Section: Build order (90000) -->
       <t id="90000">Pořadí stavby</t>
       <t id="90001">Zachovat mezery mezi vybranými moduly</t>
-      <t id="90002">Zapnuto: vybrané moduly se posouvají jako jedna skupina a zachovávají mezery mezi sebou; posun, který celá skupina nemůže provést, není k dispozici. Vypnuto: mezery se uzavřou, jakmile krajní modul dosáhne začátku nebo konce pořadí, a "{1972092455,100}" a "{1972092455,101}" sesunou moduly k sobě.</t>
+      <t id="90002">Zapnuto: vybrané moduly se posouvají jako jedna skupina a zachovávají mezery mezi sebou; posun, který celá skupina nemůže provést, není k dispozici. Vypnuto: mezery se uzavřou, jakmile krajní modul dosáhne začátku nebo konce pořadí, a "{1972092455,100}", "{1972092455,101}" a "{1972092455,104}" sesunou moduly k sobě.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Ladění</t>

@@ -9,6 +9,7 @@ Change the order in which a station builds its planned modules, right in the bui
 - **Nothing else changes meanwhile**: until **Done**, modules cannot be added, removed, copied, dragged or rotated, plans cannot be loaded or imported, and loadouts cannot be edited; a line under the buttons says so when tried. **Undo** and **Redo** reach only the reorders until then.
 - **Station Architect** (version **1.43** or higher): with it installed, **Change build order** waits until its panel is collapsed and its run is over, and the panel cannot be expanded until **Done**.
 - **Move up, Move down, Move to first, Move to last**: select one module, or several with **Ctrl** or **Shift**, and move them together; selected modules keep their order among themselves and stay selected after the move. By default they move as one set and keep the gaps between them, and a move the whole set cannot make is not available; with the option off, the gaps close up at the top or the bottom of the order.
+- **Move to...**: move the selected modules together straight to a module clicked in the list.
 - **The plan stays the same**: the moved modules keep their positions, rotations, weapons, turrets and shields, and the station needs exactly the same wares and money as before.
 - **Checked after every reorder**: when anything but the order came out different, the moves are undone and a line under the buttons says why.
 - **Any plan**: modules of a plan loaded from a file or made by a script move as well, also where the build editor would not let you place them by hand today.
@@ -76,6 +77,11 @@ Open the build menu of a station (**Station Configuration**). When the station h
 ![After Move to last: the two modules at 85 and 88 with the gap between them kept, each changed number with its old one in brackets](docs/images/reorder_moved.png)
 ![The plan panel close up: 85. [55] and 88. [58]](docs/images/panel_reorder_moved.png)
 
+   To move them further in one go, press **Move to...** and click the module they should go to: further up they go right in front of it, further down right behind it, so a click on the last module puts them all at the end. With gaps between them and **Keep gaps between selected modules** on, the first one takes the clicked place and the others follow with their gaps: 55 and 58 of 88 go to 12 and 15 with a click on 12. They cannot go where the others do not fit below: here 85 is the last place for the first one, and a click on 86, 87 or 88 moves nothing and says so. With the keyboard or a gamepad, go to the module and select it. **Cancel** ends the wait without a move.
+
+![After Move to...: Cancel has taken its place, and the line under the buttons asks for a click on a module](docs/images/reorder_move_to.png)
+![The plan panel close up: Cancel and the line under the buttons](docs/images/panel_reorder_move_to.png)
+
 4. Press **Confirm module changes** to keep the new order, or **Cancel module changes** to drop it.
 
 ![The new order confirmed: Done is active, the old numbers stay until Done](docs/images/reorder_confirmed.png)
@@ -109,7 +115,7 @@ A new order needs the same wares as the old one. Here both Claytronics Productio
 
 The **Station Build Order** page in **Extension Options** holds:
 
-- **Keep gaps between selected modules** (on by default): selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and **Move to first** and **Move to last** put the modules together.
+- **Keep gaps between selected modules** (on by default): selected modules move as one set and keep the gaps between them; a move the whole set cannot make is not available. Off: the gaps close up when the outermost module reaches the top or the bottom of the order, and **Move to first**, **Move to last** and **Move to...** put the modules together.
 - The debug level for the game log: **None**, **Debug** (one line per reorder) or **Trace** (one line per module moved).
 
 ![The Station Build Order page in Extension Options](docs/images/options_page.png)
@@ -129,6 +135,11 @@ The **Station Build Order** page in **Extension Options** holds:
 - [SirNukes](https://next.nexusmods.com/profile/sirnukes?gameId=2659) - for the Mod Support APIs that power the UI hooks.
 
 ## Changelog
+
+### [1.01] - 2026-12-22
+
+- **Added**
+  - **Move to...**: move the selected modules straight to a module clicked in the list.
 
 ### [1.00] - 2026-12-19
 

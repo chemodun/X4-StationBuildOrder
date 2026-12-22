@@ -12,6 +12,7 @@
       <t id="101">Descer ao fim</t>
       <t id="102">Alterar ordem de construção</t>
       <t id="103">Pronto</t>
+      <t id="104">Mover para...</t>
 
       <!-- Build order (110-119) -->
       <t id="111">A estação constrói seus módulos planejados na ordem dos números em '{1001,7963}'. Selecione módulos ali e mova-os, vários com Ctrl ou Shift: só a ordem muda, cada módulo mantém sua posição, carregamento e recursos. Um número entre colchetes é o número do módulo quando '{1972092455,102}' foi pressionado. Pressione '{1001,7919}' para manter a nova ordem.</t>
@@ -20,6 +21,7 @@
       <t id="114">Encerra o modo de ordem de construção e a pausa que ele iniciou. Enquanto o plano tiver mudanças não confirmadas, pressione '{1001,7919}' ou '{1001,7918}' primeiro.</t>
       <t id="115">Não pode ser expandido enquanto a ordem de construção está sendo alterada. Pressione '{1972092455,103}' primeiro.</t>
       <t id="116">Não enquanto o painel '{1972092448,100}' estiver expandido ou em execução: recolha-o ou aguarde o fim da execução.</t>
+      <t id="117">Move juntos os módulos selecionados até o módulo clicado em seguida na lista; um clique no último coloca todos no fim. Com espaços entre eles e '{1972092455,90001}' ativado, o primeiro ocupa o lugar clicado, e os outros precisam de espaço abaixo dele.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Movendo módulos: %s de %s</t>
@@ -38,11 +40,13 @@
       <t id="1013">o plano depois da movimentação difere do plano anterior</t>
       <t id="1014">não foi possível acessar o editor de construção</t>
       <t id="1020">A ordem de construção voltou a ser como era quando '{1972092455,102}' foi pressionado, mas os módulos movidos no caminho ainda contam como alterados. Pressione '{1001,7919}' ou '{1001,7918}'.</t>
+      <t id="1021">Clique no módulo para onde mover os módulos selecionados ou pressione '{1001,64}'.</t>
+      <t id="1022">Os módulos selecionados não podem ser movidos para lá: com os espaços entre eles, o primeiro não pode descer além do %s. Clique em outro módulo ou pressione '{1001,64}'.</t>
 
       <!-- Section: Build order (90000) -->
       <t id="90000">Ordem de construção</t>
       <t id="90001">Manter os espaços entre os módulos selecionados</t>
-      <t id="90002">Ativado: os módulos selecionados se movem como um conjunto e mantêm os espaços entre eles; um movimento que o conjunto inteiro não pode fazer fica indisponível. Desativado: os espaços se fecham quando o módulo mais externo chega ao topo ou ao fim da ordem, e '{1972092455,100}' e '{1972092455,101}' juntam os módulos.</t>
+      <t id="90002">Ativado: os módulos selecionados se movem como um conjunto e mantêm os espaços entre eles; um movimento que o conjunto inteiro não pode fazer fica indisponível. Desativado: os espaços se fecham quando o módulo mais externo chega ao topo ou ao fim da ordem, e '{1972092455,100}', '{1972092455,101}' e '{1972092455,104}' juntam os módulos.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Depuração</t>

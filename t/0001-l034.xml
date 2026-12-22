@@ -12,6 +12,7 @@
       <t id="101">Mover al final</t>
       <t id="102">Cambiar orden de construcción</t>
       <t id="103">Hecho</t>
+      <t id="104">Mover a...</t>
 
       <!-- Build order (110-119) -->
       <t id="111">La estación construye sus módulos planeados en el orden de sus números en "{1001,7963}". Selecciona allí módulos y muévelos, varios con Ctrl o Shift: solo cambia el orden, cada módulo conserva su lugar, su plantilla y sus recursos. Un número entre corchetes es el número que tenía el módulo al presionar "{1972092455,102}". Presiona "{1001,7919}" para conservar el nuevo orden.</t>
@@ -20,6 +21,7 @@
       <t id="114">Termina el modo de orden de construcción y la pausa que inició. Si el plan tiene cambios sin confirmar, presiona primero "{1001,7919}" o "{1001,7918}".</t>
       <t id="115">No se puede ampliar mientras se cambia el orden de construcción. Presiona primero "{1972092455,103}".</t>
       <t id="116">No disponible mientras el panel "{1972092448,100}" esté ampliado o en funcionamiento: contráelo o espera a que termine su ejecución.</t>
+      <t id="117">Mueve juntos los módulos seleccionados hasta el módulo en el que hagas clic después en la lista; un clic en el último los pone a todos al final. Si hay huecos entre ellos y "{1972092455,90001}" está activado, el primero ocupa el lugar del módulo en el que haces clic, y los demás necesitan sitio por debajo.</t>
 
       <!-- Messages (1000+) -->
       <t id="1000">Moviendo módulos: %s de %s</t>
@@ -38,11 +40,13 @@
       <t id="1013">el plan tras el movimiento difiere del plan anterior</t>
       <t id="1014">no se pudo acceder al editor de construcción</t>
       <t id="1020">El orden de construcción ha vuelto a como estaba al presionar "{1972092455,102}", pero los módulos movidos por el camino siguen contando como cambiados. Presiona "{1001,7919}" o "{1001,7918}".</t>
+      <t id="1021">Haz clic en el módulo al que quieres mover los módulos seleccionados, o presiona "{1001,64}".</t>
+      <t id="1022">Los módulos seleccionados no se pueden mover ahí: con los huecos entre ellos, el primero no puede bajar más allá del %s. Haz clic en otro módulo o presiona "{1001,64}".</t>
 
       <!-- Section: Build order (90000) -->
       <t id="90000">Orden de construcción</t>
       <t id="90001">Mantener los huecos entre los módulos seleccionados</t>
-      <t id="90002">Activado: los módulos seleccionados se mueven como un solo conjunto y mantienen los huecos entre ellos; un movimiento que el conjunto entero no puede hacer no está disponible. Desactivado: los huecos se cierran cuando el módulo del extremo llega al principio o al final del orden, y "{1972092455,100}" y "{1972092455,101}" juntan los módulos.</t>
+      <t id="90002">Activado: los módulos seleccionados se mueven como un solo conjunto y mantienen los huecos entre ellos; un movimiento que el conjunto entero no puede hacer no está disponible. Desactivado: los huecos se cierran cuando el módulo del extremo llega al principio o al final del orden, y "{1972092455,100}", "{1972092455,101}" y "{1972092455,104}" juntan los módulos.</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Depuración</t>
